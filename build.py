@@ -48,6 +48,15 @@ strong{font-weight:600}
 .rail a[aria-current="page"]{color:var(--ink);font-weight:600}
 .rail a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .rail .row{display:flex;align-items:baseline;gap:7px}
+.rail .rowbtn{appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;
+  font:inherit;font-size:15px;color:var(--ink2);display:flex;align-items:baseline;gap:7px;
+  text-align:left;border-bottom:1px solid transparent}
+.rail .rowbtn:hover{color:var(--ink)}
+.rail .rowbtn.here{color:var(--ink);font-weight:600}
+.rail .rowbtn:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.rail .rowbtn svg{display:block;width:9px;height:9px;color:var(--ink3);transition:transform .14s ease}
+.rail .rowbtn[aria-expanded="false"] svg{transform:rotate(-90deg)}
+@media (prefers-reduced-motion:reduce){.rail .rowbtn svg{transition:none}}
 .rail .tog{appearance:none;background:none;border:0;padding:2px 3px;margin:0;cursor:pointer;
   color:var(--ink3);font:inherit;font-size:10px;line-height:1;border-radius:2px}
 .rail .tog:hover{color:var(--ink)}
@@ -55,6 +64,14 @@ strong{font-weight:600}
 .rail .tog svg{display:block;width:9px;height:9px;transition:transform .14s ease}
 .rail .tog[aria-expanded="false"] svg{transform:rotate(-90deg)}
 @media (prefers-reduced-motion:reduce){.rail .tog svg{transition:none}}
+.rail .subwrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .24s ease}
+.rail .subwrap[data-open="false"]{grid-template-rows:0fr}
+.rail .subwrap > div{overflow:hidden}
+.rail .subwrap[data-open="false"] > div{visibility:hidden;transition:visibility 0s .24s}
+@media (prefers-reduced-motion:reduce){
+  .rail .subwrap{transition:none}
+  .rail .subwrap[data-open="false"] > div{transition:none}
+}
 .rail .sub{margin:10px 0 14px;padding-left:13px;border-left:1px solid var(--rule);gap:7px}
 .rail .sub a{font-size:13.5px;line-height:1.35;display:inline-block}
 .rail .sub .soon{font-size:13.5px;line-height:1.35;color:#C2C2C2}
@@ -103,48 +120,62 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
 
 
 def rail(url):
-    """Left rail. The writing sub-list is a disclosure: open by default while you
-    are inside that area, and the viewer's own choice is remembered after that."""
+    """Left rail.
+
+    Inside the writing area the label *is* the disclosure control, so clicking
+    "Human writing" folds the list away (you are already there; the name at the
+    top of the rail goes back to the landing page). From elsewhere it stays a
+    plain link, with a caret beside it so the sections can be opened without
+    leaving the page.
+    """
     inside = url == "/" or url.startswith("/human-writing/")
-    def top(href, label):
-        cur = ' aria-current="page"' if url == href else ""
-        return f'      <li><a href="{href}"{cur}>{label}</a></li>'
     caret = ('<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false">'
              '<path d="M2 3.5 L5 7 L8 3.5" fill="none" stroke="currentColor" '
              'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    cur_top = ' aria-current="page"' if url == "/" else ""
     exp = "true" if inside else "false"
+
+    if inside:
+        cur = ' aria-current="page"' if url == "/" else ""
+        row = (f'        <button class="rowbtn{" here" if url == "/" else ""}" type="button" '
+               f'aria-expanded="{exp}" aria-controls="writing-sub"{cur}>'
+               f'<span>Human writing</span>{caret}</button>')
+    else:
+        row = ('        <span class="row"><a href="/">Human writing</a>'
+               f'<button class="tog" type="button" aria-expanded="{exp}" '
+               f'aria-controls="writing-sub" aria-label="Show the sections">{caret}</button></span>')
+
     out = ['<aside class="rail">',
            f'  <p class="mark"><a href="/">{SITE}</a></p>',
            '  <nav aria-label="Sections">',
            '    <ul>',
            '      <li>',
-           '        <span class="row">',
-           f'          <a href="/"{cur_top}>Human writing</a>',
-           f'          <button class="tog" type="button" aria-expanded="{exp}" '
-           f'aria-controls="writing-sub" aria-label="Show or hide the sections">{caret}</button>',
-           '        </span>',
-           f'        <ul class="sub" id="writing-sub"{"" if inside else " hidden"}>']
+           row,
+           f'        <div class="subwrap" data-open="{str(inside).lower()}"><div>',
+           '          <ul class="sub" id="writing-sub">']
     for href, label, frag, written in WRITING:
         if written:
-            cur = ' aria-current="page"' if url == href else ""
-            out.append(f'          <li><a href="{href}"{cur}>{label}</a></li>')
+            c = ' aria-current="page"' if url == href else ""
+            out.append(f'          <li><a href="{href}"{c}>{label}</a></li>')
         else:
             out.append(f'          <li><span class="soon">{label}</span></li>')
-    out += ['        </ul>', '      </li>',
-            top("/about/", "About"), '    </ul>', '  </nav>', '</aside>']
+    out.append('          </ul>')
+    out.append('        </div></div>')
+    out.append('      </li>')
+    c = ' aria-current="page"' if url == "/about/" else ""
+    out += [f'      <li><a href="/about/"{c}>About</a></li>',
+            '    </ul>', '  </nav>', '</aside>']
     return "\n".join(out)
 
 
 RAIL_JS = """<script>
 (function(){
-  var btn = document.querySelector('.rail .tog');
-  var sub = document.getElementById('writing-sub');
-  if (!btn || !sub) return;
+  var btn  = document.querySelector('[aria-controls="writing-sub"]');
+  var wrap = document.querySelector('.rail .subwrap');
+  if (!btn || !wrap) return;
   var KEY = 'rail.writing.open';
   function set(open){
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    sub.hidden = !open;
+    wrap.dataset.open = open ? 'true' : 'false';
   }
   try {
     var saved = localStorage.getItem(KEY);

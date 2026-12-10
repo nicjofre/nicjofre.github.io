@@ -37,6 +37,15 @@ strong{font-weight:600}
 .rail a[aria-current="page"]{color:var(--ink);font-weight:600}
 .rail a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .rail .row{display:flex;align-items:baseline;gap:7px}
+.rail .rowbtn{appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;
+  font:inherit;font-size:15px;color:var(--ink2);display:flex;align-items:baseline;gap:7px;
+  text-align:left;border-bottom:1px solid transparent}
+.rail .rowbtn:hover{color:var(--ink)}
+.rail .rowbtn.here{color:var(--ink);font-weight:600}
+.rail .rowbtn:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.rail .rowbtn svg{display:block;width:9px;height:9px;color:var(--ink3);transition:transform .14s ease}
+.rail .rowbtn[aria-expanded="false"] svg{transform:rotate(-90deg)}
+@media (prefers-reduced-motion:reduce){.rail .rowbtn svg{transition:none}}
 .rail .tog{appearance:none;background:none;border:0;padding:2px 3px;margin:0;cursor:pointer;
   color:var(--ink3);font:inherit;font-size:10px;line-height:1;border-radius:2px}
 .rail .tog:hover{color:var(--ink)}
@@ -44,6 +53,14 @@ strong{font-weight:600}
 .rail .tog svg{display:block;width:9px;height:9px;transition:transform .14s ease}
 .rail .tog[aria-expanded="false"] svg{transform:rotate(-90deg)}
 @media (prefers-reduced-motion:reduce){.rail .tog svg{transition:none}}
+.rail .subwrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .24s ease}
+.rail .subwrap[data-open="false"]{grid-template-rows:0fr}
+.rail .subwrap > div{overflow:hidden}
+.rail .subwrap[data-open="false"] > div{visibility:hidden;transition:visibility 0s .24s}
+@media (prefers-reduced-motion:reduce){
+  .rail .subwrap{transition:none}
+  .rail .subwrap[data-open="false"] > div{transition:none}
+}
 .rail .sub{margin:10px 0 14px;padding-left:13px;border-left:1px solid var(--rule);gap:7px}
 .rail .sub a{font-size:13.5px;line-height:1.35;display:inline-block}
 .rail .sub .soon{font-size:13.5px;line-height:1.35;color:#C2C2C2}
@@ -97,18 +114,17 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
   <nav aria-label="Sections">
     <ul>
       <li>
-        <span class="row">
-          <a href="/">Human writing</a>
-          <button class="tog" type="button" aria-expanded="true" aria-controls="writing-sub" aria-label="Show or hide the sections"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 L5 7 L8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </span>
-        <ul class="sub" id="writing-sub">
+        <button class="rowbtn" type="button" aria-expanded="true" aria-controls="writing-sub"><span>Human writing</span><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 L5 7 L8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subwrap" data-open="true"><div>
+          <ul class="sub" id="writing-sub">
           <li><span class="soon">What gets counted, and why those things</span></li>
           <li><a href="/human-writing/instruction-kinds/" aria-current="page">Which kind of instruction works</a></li>
           <li><span class="soon">What an instruction can reach</span></li>
           <li><span class="soon">Naming the habit directly</span></li>
           <li><span class="soon">Reaching inside the model</span></li>
           <li><span class="soon">What none of this establishes</span></li>
-        </ul>
+          </ul>
+        </div></div>
       </li>
       <li><a href="/about/">About</a></li>
     </ul>
@@ -160,13 +176,13 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
 </div>
 <script>
 (function(){
-  var btn = document.querySelector('.rail .tog');
-  var sub = document.getElementById('writing-sub');
-  if (!btn || !sub) return;
+  var btn  = document.querySelector('[aria-controls="writing-sub"]');
+  var wrap = document.querySelector('.rail .subwrap');
+  if (!btn || !wrap) return;
   var KEY = 'rail.writing.open';
   function set(open){
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    sub.hidden = !open;
+    wrap.dataset.open = open ? 'true' : 'false';
   }
   try {
     var saved = localStorage.getItem(KEY);
