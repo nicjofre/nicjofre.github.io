@@ -152,8 +152,13 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
   });
   document.getElementById('eddel').addEventListener('click', function(){
     if(!hot) return;
-    if(!confirm('Delete this '+hot.getAttribute('data-ed')+'?')) return;
+    var what=hot.getAttribute('data-ed'), where=hot.nextSibling, parent=hot.parentNode, gone=hot;
     hot.remove(); place(null); setDirty(true);
+    msg.innerHTML='deleted the '+what+' &#183; <a href="#" id="edundo" style="color:#fff">undo</a>';
+    var u=document.getElementById('edundo');
+    if(u) u.addEventListener('click', function(ev){
+      ev.preventDefault(); parent.insertBefore(gone, where); mark(); setDirty(true);
+    });
   });
 
   document.getElementById('eddiscard').addEventListener('click', function(){
