@@ -11,12 +11,7 @@ SITE = "Nicolás Elías Jofré"
 
 # url, title, nav label, description, content fragment (None = index/landing), written?
 WRITING = [
-    ("/human-writing/what-gets-counted/",   "What gets counted, and why those things", None,                      False),
-    ("/human-writing/instruction-kinds/",   "Which kind of instruction works",          "instruction-kinds.html",  True),
-    ("/human-writing/what-reaches/",        "What an instruction can reach",            None,                      False),
-    ("/human-writing/naming-the-habit/",    "Naming the habit directly",                None,                      False),
-    ("/human-writing/reaching-inside/",     "Reaching inside the model",                None,                      False),
-    ("/human-writing/limits/",              "What none of this establishes",            None,                      False),
+    ("/human-writing/instruction-kinds/", "Which kind of instruction works", "instruction-kinds.html", True),
 ]
 
 CSS = """<style>
