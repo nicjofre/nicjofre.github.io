@@ -186,7 +186,8 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
       });
     save.disabled=true; msg.textContent='saving...';
     fetch('/__save',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({url:location.pathname, html:clone.innerHTML.trim()})})
+      body:JSON.stringify({url:location.pathname, html:clone.innerHTML.trim(),
+                           stamp:window.__edStamp})})
       .then(function(r){return r.json();})
       .then(function(d){
         if(d.ok){ dirty=false; msg.textContent='saved'; location.reload(); }
@@ -216,7 +217,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if f.suffix == ".html" and f.exists():
             url = path[:-len("index.html")] if path.endswith("index.html") else path
             frag = FRAGMENT.get(url)
-            tag = f'<script>window.__edFile="content/{frag}";</script>' if frag else ""
+            stamp = (ROOT / "content" / frag).stat().st_mtime if frag else 0
+            tag = (f'<script>window.__edFile="content/{frag}";'
+                   f'window.__edStamp={stamp!r};</script>') if frag else ""
             bar = (tag + BAR) if frag else ""
             html = f.read_text(encoding="utf-8").replace("</body>", bar + "</body>")
             body = html.encode("utf-8")
@@ -243,6 +246,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 raise ValueError(f"no content file is mapped to {url}")
             target = ROOT / "content" / frag
             html = data["html"]
+            # A tab opened before the file changed must not clobber the newer one.
+            seen = data.get("stamp")
+            if target.exists() and seen is not None:
+                if abs(target.stat().st_mtime - float(seen)) > 0.001:
+                    raise ValueError(
+                        "this tab was opened before " + frag + " changed on disk. "
+                        "Nothing was saved - reload the page and redo your edit.")
             # Refuse a save that throws away almost everything. A select-all and
             # retype can wipe a page in one keystroke, and there is no undo.
             if target.exists():
