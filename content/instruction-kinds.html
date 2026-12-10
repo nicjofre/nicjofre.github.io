@@ -12,6 +12,24 @@
     
   </figure><p>My first mission is to determine which kinds of prompts are most effective at moving writing toward a human voice. In order to do this, I hypothesized 6 different instruction styles, and ran a 7th control condition alongside them where I gave the model random instructions (e.g. TO DO) . Basically, the instructions are intended to test the kinds of things that would move a human - for instance, if the model is told it's in a hurry, does that change things? I was bullish "states" as a mover but (spoiler alert) it flopped.</p>
 
+  <div class="tblwrap">
+    <table class="tbl">
+      <thead><tr><th>Category</th><th>Hypothesis</th></tr></thead>
+      <tbody>
+      <tr><td>Occupation</td><td>Writing improves with professions that require better composition.</td></tr>
+      <tr><td>Identity</td><td>Who someone is — their age, their background — changes how they write.</td></tr>
+      <tr><td>Disposition</td><td>Some temperaments write more like people than others.</td></tr>
+      <tr><td>State</td><td>Being in a hurry, or under pressure, makes writing plainer.</td></tr>
+      <tr><td>Writer</td><td>A named author’s style can be copied.</td></tr>
+      <tr><td>Reader</td><td>Who you are writing for changes how you write.</td></tr>
+      <tr><td>Instruction</td><td>Naming the habit and asking for it to stop is enough.</td></tr>
+      <tr class="ctrl"><td>Control</td><td>Nothing. These instructions are irrelevant on purpose, to show what no effect looks like.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  </div>
+
   <div class="col">
     <p>In order to test how each prompt performed, we instructed Gemma to write a 500-word piece while
     following a specific set of directions, which were inserted in its system prompt (e.g. “You are
@@ -45,23 +63,5 @@
     then measure, at least on the measures that need something concrete to be specific about. But the
     obvious alternative, having the model finish the human’s piece, answers a different question:
     shown an example, it imitates.</p>
-  </div>
-
-  <div class="tblwrap">
-    <table class="tbl">
-      <thead><tr><th>Category</th><th>Hypothesis</th></tr></thead>
-      <tbody>
-      <tr><td>Occupation</td><td>Writing improves with professions that require better composition.</td></tr>
-      <tr><td>Identity</td><td>Who someone is — their age, their background — changes how they write.</td></tr>
-      <tr><td>Disposition</td><td>Some temperaments write more like people than others.</td></tr>
-      <tr><td>State</td><td>Being in a hurry, or under pressure, makes writing plainer.</td></tr>
-      <tr><td>Writer</td><td>A named author’s style can be copied.</td></tr>
-      <tr><td>Reader</td><td>Who you are writing for changes how you write.</td></tr>
-      <tr><td>Instruction</td><td>Naming the habit and asking for it to stop is enough.</td></tr>
-      <tr class="ctrl"><td>Control</td><td>Nothing. These instructions are irrelevant on purpose, to show what no effect looks like.</td></tr>
-      </tbody>
-    </table>
-  </div>
-
   </div>
 </section>
