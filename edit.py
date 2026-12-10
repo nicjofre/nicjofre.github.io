@@ -131,24 +131,33 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
     hot=el;
     if(!el){ tools.style.display='none'; return; }
     var r=el.getBoundingClientRect();
+    document.getElementById('eddel').style.display =
+      el.hasAttribute('data-ed') ? '' : 'none';
     tools.style.display='flex';
     tools.style.top=(window.scrollY+r.top-4)+'px';
     tools.style.left=(window.scrollX+r.right+22)+'px';
   }
+  function nearest(t){
+    // a figcaption lives inside the figure; treat the figure as the block
+    var cap=t.closest && t.closest('figcaption');
+    if(cap) return cap;
+    return (t.closest && (t.closest('[data-ed]') || t.closest('[data-locked]'))) || null;
+  }
   main.addEventListener('mouseover', function(e){
-    var el=e.target.closest('[data-ed]'); if(el) place(el);
+    var el=nearest(e.target); if(el) place(el);
   });
   main.addEventListener('focusin', function(e){
-    var el=e.target.closest('[data-ed]'); if(el) place(el);
+    var el=nearest(e.target); if(el) place(el);
   });
   document.addEventListener('scroll', function(){ if(hot) place(hot); }, {passive:true});
 
   document.getElementById('edadd').addEventListener('click', function(){
     if(!hot) return;
+    var after = hot.closest('figure') || hot;
     var p=document.createElement('p');
-    p.textContent='';
-    hot.parentNode.insertBefore(p, hot.nextSibling);
-    mark(); p.focus(); setDirty(true);
+    p.innerHTML='';
+    after.parentNode.insertBefore(p, after.nextSibling);
+    mark(); p.focus(); place(p); setDirty(true);
   });
   document.getElementById('eddel').addEventListener('click', function(){
     if(!hot) return;
