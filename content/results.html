@@ -2,6 +2,31 @@
   <h1>Results</h1>
 </header>
 
-<div class="col">
-  <p></p>
+<div class="tabs" data-tabs>
+  <div class="tablist" role="tablist" aria-label="Results">
+      <button type="button" role="tab" id="tab-dumbing" aria-controls="panel-dumbing" aria-selected="true">&#8220;Dumbing&#8221; works</button>
+      <button type="button" role="tab" id="tab-intensity" aria-controls="panel-intensity" aria-selected="false">Intensity</button>
+      <button type="button" role="tab" id="tab-stacking" aria-controls="panel-stacking" aria-selected="false">Stacking</button>
+      <button type="button" role="tab" id="tab-quality" aria-controls="panel-quality" aria-selected="false">Quality</button>
+  </div>
+    <div class="panel" id="panel-dumbing" role="tabpanel" aria-labelledby="tab-dumbing">
+      <div class="col">
+        <p></p>
+      </div>
+    </div>
+    <div class="panel" id="panel-intensity" role="tabpanel" aria-labelledby="tab-intensity" hidden>
+      <div class="col">
+        <p></p>
+      </div>
+    </div>
+    <div class="panel" id="panel-stacking" role="tabpanel" aria-labelledby="tab-stacking" hidden>
+      <div class="col">
+        <p></p>
+      </div>
+    </div>
+    <div class="panel" id="panel-quality" role="tabpanel" aria-labelledby="tab-quality" hidden>
+      <div class="col">
+        <p></p>
+      </div>
+    </div>
 </div>

@@ -84,6 +84,17 @@ h2{font-size:26px;font-weight:600;line-height:1.26;letter-spacing:-.02em;margin:
   max-width:26ch;text-wrap:balance}
 
 figure{margin:56px 0;max-width:860px}
+.tabs{margin:8px 0 0}
+.tablist{display:flex;flex-wrap:wrap;gap:28px;border-bottom:1px solid var(--rule);margin-bottom:44px}
+.tablist button{appearance:none;background:none;border:0;padding:0 0 13px;margin:0;cursor:pointer;
+  font:inherit;font-size:16px;color:var(--ink3);position:relative;white-space:nowrap}
+.tablist button:hover{color:var(--ink2)}
+.tablist button[aria-selected="true"]{color:var(--ink);font-weight:600}
+.tablist button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;
+  height:2px;background:var(--ink)}
+.tablist button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.panel[hidden]{display:none}
+@media (max-width:640px){.tablist{gap:18px}.tablist button{font-size:15px}}
 .tblwrap{margin:44px 0;max-width:860px;overflow-x:auto}
 .turns{margin:36px 0;max-width:700px;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .turns .turn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0;border-top:1px solid var(--rule)}
@@ -160,8 +171,33 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
   <h1>Results</h1>
 </header>
 
-<div class="col">
-  <p></p>
+<div class="tabs" data-tabs>
+  <div class="tablist" role="tablist" aria-label="Results">
+      <button type="button" role="tab" id="tab-dumbing" aria-controls="panel-dumbing" aria-selected="true">&#8220;Dumbing&#8221; works</button>
+      <button type="button" role="tab" id="tab-intensity" aria-controls="panel-intensity" aria-selected="false">Intensity</button>
+      <button type="button" role="tab" id="tab-stacking" aria-controls="panel-stacking" aria-selected="false">Stacking</button>
+      <button type="button" role="tab" id="tab-quality" aria-controls="panel-quality" aria-selected="false">Quality</button>
+  </div>
+    <div class="panel" id="panel-dumbing" role="tabpanel" aria-labelledby="tab-dumbing">
+      <div class="col">
+        <p></p>
+      </div>
+    </div>
+    <div class="panel" id="panel-intensity" role="tabpanel" aria-labelledby="tab-intensity" hidden>
+      <div class="col">
+        <p></p>
+      </div>
+    </div>
+    <div class="panel" id="panel-stacking" role="tabpanel" aria-labelledby="tab-stacking" hidden>
+      <div class="col">
+        <p></p>
+      </div>
+    </div>
+    <div class="panel" id="panel-quality" role="tabpanel" aria-labelledby="tab-quality" hidden>
+      <div class="col">
+        <p></p>
+      </div>
+    </div>
 </div>
 
 <p class="pagenav"><a href="/">&#8592; All sections</a></p>
@@ -185,6 +221,36 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
     var open = btn.getAttribute('aria-expanded') !== 'true';
     set(open);
     try { localStorage.setItem(KEY, open ? '1' : '0'); } catch (e) {}
+  });
+})();
+</script>
+<script>
+(function(){
+  var wrap = document.querySelector('[data-tabs]');
+  if(!wrap) return;
+  var tabs   = [].slice.call(wrap.querySelectorAll('[role="tab"]'));
+  var panels = [].slice.call(wrap.querySelectorAll('[role="tabpanel"]'));
+  function show(id, push){
+    tabs.forEach(function(t){
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function(p){ p.hidden = (p.id !== id); });
+    if(push && history.replaceState) history.replaceState(null, '', '#' + id.replace('panel-',''));
+  }
+  // the hash makes a tab linkable; otherwise start on the first
+  var want = location.hash ? 'panel-' + location.hash.slice(1) : null;
+  show(panels.some(function(p){ return p.id === want; }) ? want : panels[0].id, false);
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ show(t.getAttribute('aria-controls'), true); });
+    t.addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if(!d) return;
+      e.preventDefault();
+      var n = tabs[(i + d + tabs.length) % tabs.length];
+      n.focus(); show(n.getAttribute('aria-controls'), true);
+    });
   });
 })();
 </script>
