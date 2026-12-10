@@ -345,8 +345,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("127.0.0.1", PORT), Handler) as srv:
+    # Threaded: a single-threaded server blocks forever on one keep-alive
+    # connection, which makes every other request hang.
+    class Server(socketserver.ThreadingTCPServer):
+        allow_reuse_address = True
+        daemon_threads = True
+
+    with Server(("127.0.0.1", PORT), Handler) as srv:
         print(f"Editing at http://localhost:{PORT}   (ctrl-C to stop)")
         print("Pages you can edit:")
         for url in FRAGMENT:
