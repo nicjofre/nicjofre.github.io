@@ -134,11 +134,34 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
   }
   mark();
 
+  // Keep a local copy of unsaved text. A save can fail; nothing typed should
+  // be lost because of that.
+  var DRAFT='draft:'+location.pathname;
+  function saveDraft(){
+    try{ localStorage.setItem(DRAFT, main.innerHTML); }catch(e){}
+  }
+  function clearDraft(){ try{ localStorage.removeItem(DRAFT); }catch(e){} }
+  (function restore(){
+    var d=null;
+    try{ d=localStorage.getItem(DRAFT); }catch(e){}
+    if(d && d!==main.innerHTML){
+      msg.innerHTML='you have unsaved text from earlier &#183; '
+        + '<a href="#" id="edrestore" style="color:#fff">restore it</a> &#183; '
+        + '<a href="#" id="eddrop" style="color:#fff;opacity:.6">discard</a>';
+      var r=document.getElementById('edrestore'), x=document.getElementById('eddrop');
+      if(r) r.addEventListener('click', function(ev){
+        ev.preventDefault(); main.innerHTML=d; mark(); setDirty(true);
+      });
+      if(x) x.addEventListener('click', function(ev){ ev.preventDefault(); clearDraft();
+        msg.textContent='click any outlined box and type'; });
+    }
+  })();
+
   function setDirty(on){
     dirty=on; save.disabled=!on; bar.classList.toggle('dirty',on);
     msg.textContent = on ? 'unsaved changes' : 'click any outlined box and type';
   }
-  main.addEventListener('input', function(){ setDirty(true); });
+  main.addEventListener('input', function(){ setDirty(true); saveDraft(); });
 
   // park the +/x control beside whichever block you are in
   var hideTimer=null;
@@ -246,15 +269,21 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
         n.removeAttribute('contenteditable'); n.removeAttribute('spellcheck');
       });
     save.disabled=true; msg.textContent='saving...';
+    var died=setTimeout(function(){
+      msg.textContent='the save did not answer - your text is kept locally, reload and restore';
+      save.disabled=false;
+    }, 12000);
     fetch('/__save',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({url:location.pathname, html:clone.innerHTML.trim(),
                            stamp:window.__edStamp})})
-      .then(function(r){return r.json();})
+      .then(function(r){ clearTimeout(died); return r.json(); })
       .then(function(d){
-        if(d.ok){ dirty=false; msg.textContent='saved'; location.reload(); }
+        if(d.ok){ dirty=false; clearDraft(); msg.textContent='saved'; location.reload(); }
         else { msg.textContent='could not save: '+d.error; save.disabled=false; }
       })
-      .catch(function(err){ msg.textContent='could not save: '+err; save.disabled=false; });
+      .catch(function(err){ clearTimeout(died);
+        msg.textContent='could not save: '+err+' - your text is kept locally';
+        save.disabled=false; });
   }
   save.addEventListener('click', doSave);
 })();
@@ -295,8 +324,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().__init__(*a, directory=str(ROOT), **kw)
 
     def log_message(self, fmt, *args):
-        if "__save" in (args[0] if args else ""):
+        # args[0] is an HTTPStatus on error paths, not a string - stringify first
+        try:
+            first = str(args[0]) if args else ""
+        except Exception:
+            first = ""
+        if "__save" in first:
             sys.stderr.write("  saved\n")
+
+    def log_error(self, fmt, *args):
+        try:
+            sys.stderr.write("  error: " + (fmt % args) + "\n")
+        except Exception:
+            sys.stderr.write("  error\n")
 
     def end_headers(self):
         # nothing from the editor should ever be cached, images included

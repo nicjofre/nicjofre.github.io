@@ -169,6 +169,17 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
     
   </figure><p>My first mission is to determine which kinds of prompts are most effective at moving writing toward a human voice. In order to do this, I hypothesized 6 different instruction styles, and ran a 7th control condition alongside them where I gave the model random instructions (e.g. TO DO) . Basically, the instructions are intended to test the kinds of things that would move a human - for instance, if the model is told it's in a hurry, does that change things? I was bullish "states" as a mover but (spoiler alert) it flopped.</p>
 
+  <div class="col">
+    <p>In order to test how each prompt performed, we instructed Gemma to write a 500-word piece while
+    following a specific set of directions, which were inserted in its system prompt (e.g. &#8220;You are
+    in a hurry.&#8221;). These 500-word pieces each had a counterpart written by a human, enabling us to
+    measure how they differed.</p>
+    <p>To enable this side-by-side comparison, we took the pre-existing pieces of human writing and
+    labelled them along two variables: the kind of writing they were and the subject. That label became
+    the writing request, sent to Gemma as a chat message.</p>
+    <p>So, in total, one exchange looked like this:</p>
+  </div>
+
   <div class="turns">
     <div class="turn">
       <div class="who">System</div>
@@ -187,6 +198,15 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
     every instruction that wrote that topic. There is no conversation history &#8212; each passage is a
     single fresh exchange.</p>
   </div>
+
+  <div class="col">
+    <p>I have to admit that this is not a perfect way to do this &#8212; conceivably, by not giving the
+    model more detail about the piece it&#8217;s writing, we&#8217;re creating some of the difference we
+    then measure, at least on the measures that need something concrete to be specific about. But the
+    obvious alternative, having the model finish the human&#8217;s piece, answers a different question:
+    shown an example, it imitates.</p>
+  </div>
+
 
 
   <div class="tblwrap">
