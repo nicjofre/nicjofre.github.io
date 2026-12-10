@@ -108,15 +108,28 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
       el.setAttribute('contenteditable','true');
       el.setAttribute('spellcheck','true');
     });
-    main.querySelectorAll('figure').forEach(function(f){
-      f.setAttribute('data-locked','chart');
-      f.querySelectorAll('[data-ed]').forEach(function(c){
-        // the caption lives inside the figure but should stay editable
-        c.removeAttribute('data-locked');
-      });
+    // Anything that is not a text field is a locked block: it gets a hover
+    // target and an add button, so you can always put a paragraph after it.
+    function lockName(el){
+      if(el.tagName==='FIGURE') return el.querySelector('img') ? 'image' : 'chart';
+      if(el.classList.contains('tblwrap')||el.tagName==='TABLE') return 'table';
+      if(el.classList.contains('contents')) return 'section list';
+      return 'block';
+    }
+    var holders = main.querySelectorAll('.col, section, main');
+    main.querySelectorAll('*').forEach(function(el){
+      if(el.hasAttribute('data-ed')||el.hasAttribute('data-locked')) return;
+      if(el.closest('.pagenav')) return;
+      var parent = el.parentElement;
+      if(!parent) return;
+      // only top-level blocks inside a column or the section itself
+      if(!(parent.classList.contains('col')||parent.tagName==='SECTION'||parent.tagName==='MAIN')) return;
+      if(el.querySelector('[data-ed]') && el.tagName!=='FIGURE') {
+        // a wrapper whose children are already fields - leave it alone
+        if(el.tagName==='DIV' && !el.classList.contains('tblwrap')) return;
+      }
+      el.setAttribute('data-locked', lockName(el));
     });
-    var list = main.querySelector('.contents');
-    if(list){ list.setAttribute('data-locked','section list'); }
   }
   mark();
 
@@ -153,7 +166,7 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
 
   document.getElementById('edadd').addEventListener('click', function(){
     if(!hot) return;
-    var after = hot.closest('figure') || hot;
+    var after = hot.closest('figure, .tblwrap, [data-locked]') || hot;
     var p=document.createElement('p');
     p.innerHTML='';
     after.parentNode.insertBefore(p, after.nextSibling);
