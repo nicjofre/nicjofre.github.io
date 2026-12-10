@@ -221,6 +221,33 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
 """
 
 
+def normalise(html):
+    """Undo what contenteditable does to block structure.
+
+    Browsers will happily nest a <div> inside a <p>, which is invalid: the
+    paragraph silently closes and the text ends up outside it, where the editor
+    cannot see it to make it a field. Pull those divs out as sibling paragraphs
+    and drop the empty ones.
+    """
+    def split(m):
+        inner = m.group(1)
+        if "<div" not in inner:
+            return m.group(0)
+        parts = re.split(r"<div[^>]*>(.*?)</div>", inner, flags=re.S)
+        out = []
+        for part in parts:
+            txt = re.sub(r"<br\s*/?>", "", part)
+            if txt.replace("&nbsp;", " ").strip():
+                out.append("<p>" + txt.strip() + "</p>")
+        return "\n    ".join(out)
+
+    html = re.sub(r"<p>(.*?)</p>", split, html, flags=re.S)
+    html = re.sub(r"(&nbsp;|\s)+</p>", "</p>", html)        # trailing spaces
+    html = re.sub(r"<p>\s*(<br\s*/?>)?\s*</p>\s*", "", html)  # empty paragraphs
+    html = re.sub(r"\n{3,}", "\n\n", html)
+    return html
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=str(ROOT), **kw)
@@ -265,7 +292,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if frag is None:
                 raise ValueError(f"no content file is mapped to {url}")
             target = ROOT / "content" / frag
-            html = data["html"]
+            html = normalise(data["html"])
             # A tab opened before the file changed must not clobber the newer one.
             seen = data.get("stamp")
             if target.exists() and seen is not None:
