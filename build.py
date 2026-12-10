@@ -7,7 +7,7 @@ Add a page by adding an entry to PAGES.
 """
 import os, pathlib
 
-SITE = "Nicolas Jofre"
+SITE = "Nicolás Elías Jofré"
 
 # url, title, nav label, description, content fragment (None = index/landing), written?
 WRITING = [
