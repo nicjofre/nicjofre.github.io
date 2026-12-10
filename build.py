@@ -216,30 +216,16 @@ def main():
     built = []
     tooltip = read("_tooltip.html")
 
-    # landing: Human writing
+    # landing: prose from content/landing.html, list generated here
     items = []
     for href, label, frag, written in WRITING:
         if written:
             items.append(f'    <li><a href="{href}">{label}</a></li>')
         else:
             items.append(f'    <li class="soon">{label} <em>not written yet</em></li>')
-    landing = f"""<header class="masthead">
-  <h1>Distance from the human</h1>
-  <p class="lede">A month spent measuring how machine writing differs from the writing of specific
-  people, and then trying to close the gap &#8212; first by asking the model, then by reaching inside
-  it.</p>
-  <p class="byline">December 2026</p>
-</header>
-
-<ol class="contents">
-{chr(10).join(items)}
-</ol>
-
-<footer>
-  <p>Measurements against 8,290 human documents from Reinhart&#8217;s corpus; one open-weights model;
-  all code and data recorded.</p>
-</footer>"""
-    built.append(write("/", page("/", f"{SITE} — Human writing",
+    contents = '<ol class="contents">\n' + chr(10).join(items) + '\n</ol>'
+    landing = read("landing.html").replace("<!--CONTENTS-->", contents)
+    built.append(write("/", page("/", f"{SITE} \u2014 Human writing",
         "Measuring how machine writing differs from the writing of specific people, and what closes the gap.",
         landing)))
 

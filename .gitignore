@@ -1,1 +1,3 @@
 .DS_Store
+content/.backups/
+__pycache__/

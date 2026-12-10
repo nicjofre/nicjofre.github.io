@@ -20,59 +20,176 @@ import build  # noqa: E402  — for the url -> content-file map
 # which content file backs which url
 FRAGMENT = {url: frag for url, _label, frag, written in build.WRITING if written}
 FRAGMENT["/about/"] = "about.html"
+FRAGMENT["/"] = "landing.html"
 
 BAR = """
 <style>
-#edbar{position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;gap:14px;align-items:center;
-  padding:11px 18px;background:#1A1A1A;color:#fff;font:14px/1.4 -apple-system,Helvetica,Arial,sans-serif}
+/* ---- editor chrome. local only; never part of the published site ---- */
+body{padding-bottom:76px}
+main [data-ed]{position:relative;outline:1px dashed #DCDCDC;outline-offset:9px;border-radius:2px;
+  transition:outline-color .12s,background-color .12s}
+main [data-ed]:hover{outline-color:#B4B4B4;background:#FAFAFA}
+main [data-ed]:focus{outline:1px solid #1A1A1A;outline-offset:9px;background:#fff}
+main [data-ed]::before{content:attr(data-ed);position:absolute;top:-23px;left:-9px;
+  font:10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;
+  text-transform:uppercase;color:#BDBDBD;pointer-events:none;opacity:0;transition:opacity .12s}
+main [data-ed]:hover::before,main [data-ed]:focus::before{opacity:1}
+main [data-ed]:focus::before{color:#1A1A1A}
+main [data-ed]:empty::after{content:"empty - type here";color:#C9C9C9}
+
+main [data-locked]{position:relative;outline:1px dashed #E8E8E8;outline-offset:9px;border-radius:2px}
+main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to change this";
+  position:absolute;top:-23px;left:-9px;font:10px/1 ui-monospace,Menlo,monospace;letter-spacing:.09em;
+  text-transform:uppercase;color:#C9C9C9;pointer-events:none}
+
+/* floating add/remove control, parked outside the content so it never gets saved */
+#edtools{position:absolute;z-index:98;display:none;gap:5px}
+#edtools button{appearance:none;border:1px solid #E0E0E0;background:#fff;border-radius:4px;
+  width:25px;height:25px;cursor:pointer;color:#555;font:13px/1 -apple-system,Helvetica,Arial,sans-serif;
+  padding:0;display:grid;place-items:center}
+#edtools button:hover{border-color:#1A1A1A;color:#1A1A1A}
+
+#edbar{position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;gap:16px;align-items:center;
+  padding:13px 20px;background:#1A1A1A;color:#fff;
+  font:14px/1.4 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}
 #edbar b{font-weight:600}
+#edbar .file{font-family:ui-monospace,Menlo,monospace;font-size:12px;opacity:.6}
 #edbar .sp{flex:1}
-#edbar button{appearance:none;border:0;border-radius:4px;padding:7px 15px;cursor:pointer;
+#edbar .msg{opacity:.8;font-size:13px}
+#edbar .dot{width:7px;height:7px;border-radius:50%;background:#6E6E6E;display:inline-block;
+  margin-right:7px;vertical-align:middle}
+#edbar.dirty .dot{background:#E8B931}
+#edbar button{appearance:none;border:0;border-radius:5px;padding:8px 16px;cursor:pointer;
   font:inherit;font-weight:600;background:#fff;color:#1A1A1A}
-#edbar button[disabled]{opacity:.45;cursor:default}
-#edbar .msg{opacity:.75}
-body{padding-bottom:58px}
-main[contenteditable="true"]{outline:none}
-main[contenteditable="true"]:focus-within{box-shadow:-18px 0 0 -16px #CFCFCF}
-figure{position:relative}
-figure::after{content:"locked";position:absolute;top:-9px;left:0;font:10px/1 ui-monospace,monospace;
-  letter-spacing:.08em;color:#C4C4C4;text-transform:uppercase}
+#edbar button.ghost{background:transparent;color:#fff;border:1px solid #4A4A4A;font-weight:400}
+#edbar button[disabled]{opacity:.4;cursor:default}
 </style>
-<div id="edbar">
-  <b>Edit mode</b>
-  <span class="msg" id="edmsg">click into the text and type</span>
-  <span class="sp"></span>
-  <button id="edsave" disabled>Save</button>
+
+<div id="edtools">
+  <button type="button" id="edadd" title="Add a paragraph below">+</button>
+  <button type="button" id="eddel" title="Delete this block">&#215;</button>
 </div>
+
+<div id="edbar">
+  <span><span class="dot"></span><b>Editing</b></span>
+  <span class="file" id="edfile"></span>
+  <span class="msg" id="edmsg">click any outlined box and type</span>
+  <span class="sp"></span>
+  <button class="ghost" type="button" id="eddiscard">Discard</button>
+  <button type="button" id="edsave" disabled>Save</button>
+</div>
+
 <script>
 (function(){
   var main = document.querySelector('main');
-  var save = document.getElementById('edsave');
-  var msg  = document.getElementById('edmsg');
   if(!main) return;
-  main.setAttribute('contenteditable','true');
-  main.setAttribute('spellcheck','true');
-  // protect the charts from stray keystrokes
-  main.querySelectorAll('figure').forEach(function(f){ f.setAttribute('contenteditable','false'); });
-  var dirty = false;
-  main.addEventListener('input', function(){
-    dirty = true; save.disabled = false; msg.textContent = 'unsaved changes';
+  var bar=document.getElementById('edbar'), save=document.getElementById('edsave'),
+      msg=document.getElementById('edmsg'), tools=document.getElementById('edtools'),
+      dirty=false, hot=null;
+
+  document.getElementById('edfile').textContent = (window.__edFile||'');
+
+  // name each block so you can see what you are typing into
+  function label(el){
+    if(el.tagName==='H1') return 'title';
+    if(el.tagName==='H2') return 'heading';
+    if(el.classList.contains('lede')) return 'intro';
+    if(el.classList.contains('byline')) return 'date';
+    if(el.classList.contains('pull')) return 'pull quote';
+    if(el.tagName==='FIGCAPTION') return 'chart caption';
+    if(el.closest('footer')) return 'footnote';
+    return 'paragraph';
+  }
+  function mark(){
+    main.querySelectorAll('h1,h2,p,figcaption').forEach(function(el){
+      if(el.closest('.pagenav')||el.closest('#edbar')) return;
+      if(el.hasAttribute('data-ed')) return;
+      el.setAttribute('data-ed', label(el));
+      el.setAttribute('contenteditable','true');
+      el.setAttribute('spellcheck','true');
+    });
+    main.querySelectorAll('figure').forEach(function(f){
+      f.setAttribute('data-locked','chart');
+      f.querySelectorAll('[data-ed]').forEach(function(c){
+        // the caption lives inside the figure but should stay editable
+        c.removeAttribute('data-locked');
+      });
+    });
+    var list = main.querySelector('.contents');
+    if(list){ list.setAttribute('data-locked','section list'); }
+  }
+  mark();
+
+  function setDirty(on){
+    dirty=on; save.disabled=!on; bar.classList.toggle('dirty',on);
+    msg.textContent = on ? 'unsaved changes' : 'click any outlined box and type';
+  }
+  main.addEventListener('input', function(){ setDirty(true); });
+
+  // park the +/x control beside whichever block you are in
+  function place(el){
+    hot=el;
+    if(!el){ tools.style.display='none'; return; }
+    var r=el.getBoundingClientRect();
+    tools.style.display='flex';
+    tools.style.top=(window.scrollY+r.top-4)+'px';
+    tools.style.left=(window.scrollX+r.right+22)+'px';
+  }
+  main.addEventListener('mouseover', function(e){
+    var el=e.target.closest('[data-ed]'); if(el) place(el);
   });
-  window.addEventListener('beforeunload', function(e){ if(dirty){ e.preventDefault(); e.returnValue=''; } });
-  save.addEventListener('click', function(){
-    var clone = main.cloneNode(true);
+  main.addEventListener('focusin', function(e){
+    var el=e.target.closest('[data-ed]'); if(el) place(el);
+  });
+  document.addEventListener('scroll', function(){ if(hot) place(hot); }, {passive:true});
+
+  document.getElementById('edadd').addEventListener('click', function(){
+    if(!hot) return;
+    var p=document.createElement('p');
+    p.textContent='';
+    hot.parentNode.insertBefore(p, hot.nextSibling);
+    mark(); p.focus(); setDirty(true);
+  });
+  document.getElementById('eddel').addEventListener('click', function(){
+    if(!hot) return;
+    if(!confirm('Delete this '+hot.getAttribute('data-ed')+'?')) return;
+    hot.remove(); place(null); setDirty(true);
+  });
+
+  document.getElementById('eddiscard').addEventListener('click', function(){
+    if(dirty && !confirm('Throw away your unsaved changes?')) return;
+    dirty=false; location.reload();
+  });
+
+  window.addEventListener('beforeunload', function(e){
+    if(dirty){ e.preventDefault(); e.returnValue=''; }
+  });
+  document.addEventListener('keydown', function(e){
+    if((e.metaKey||e.ctrlKey) && e.key==='s'){ e.preventDefault(); if(dirty) doSave(); }
+  });
+
+  function doSave(){
+    var clone=main.cloneNode(true);
     clone.querySelectorAll('.pagenav').forEach(function(n){ n.remove(); });
-    clone.querySelectorAll('[contenteditable]').forEach(function(n){ n.removeAttribute('contenteditable'); });
-    save.disabled = true; msg.textContent = 'saving...';
-    fetch('/__save', {method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({url: location.pathname, html: clone.innerHTML.trim()})})
-      .then(function(r){ return r.json(); })
+    // the section list on the landing page is generated; put its marker back
+    var list=clone.querySelector('.contents');
+    if(list){ list.replaceWith(document.createComment('CONTENTS')); }
+    clone.querySelectorAll('[data-ed],[data-locked],[contenteditable],[spellcheck]')
+      .forEach(function(n){
+        n.removeAttribute('data-ed'); n.removeAttribute('data-locked');
+        n.removeAttribute('contenteditable'); n.removeAttribute('spellcheck');
+      });
+    save.disabled=true; msg.textContent='saving...';
+    fetch('/__save',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({url:location.pathname, html:clone.innerHTML.trim()})})
+      .then(function(r){return r.json();})
       .then(function(d){
-        if(d.ok){ dirty=false; msg.textContent='saved to '+d.file+' - reloading'; location.reload(); }
-        else { msg.textContent='error: '+d.error; save.disabled=false; }
+        if(d.ok){ dirty=false; msg.textContent='saved'; location.reload(); }
+        else { msg.textContent='could not save: '+d.error; save.disabled=false; }
       })
-      .catch(function(e){ msg.textContent='error: '+e; save.disabled=false; });
-  });
+      .catch(function(err){ msg.textContent='could not save: '+err; save.disabled=false; });
+  }
+  save.addEventListener('click', doSave);
 })();
 </script>
 """
@@ -92,7 +209,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             path += "index.html"
         f = ROOT / path.lstrip("/")
         if f.suffix == ".html" and f.exists():
-            html = f.read_text(encoding="utf-8").replace("</body>", BAR + "</body>")
+            url = path[:-len("index.html")] if path.endswith("index.html") else path
+            frag = FRAGMENT.get(url)
+            tag = f'<script>window.__edFile="content/{frag}";</script>' if frag else ""
+            bar = (tag + BAR) if frag else ""
+            html = f.read_text(encoding="utf-8").replace("</body>", bar + "</body>")
             body = html.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -116,7 +237,24 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if frag is None:
                 raise ValueError(f"no content file is mapped to {url}")
             target = ROOT / "content" / frag
-            target.write_text(data["html"] + "\n", encoding="utf-8")
+            html = data["html"]
+            # Refuse a save that throws away almost everything. A select-all and
+            # retype can wipe a page in one keystroke, and there is no undo.
+            if target.exists():
+                before = len(target.read_text(encoding="utf-8"))
+                if before > 400 and len(html) < before * 0.5:
+                    raise ValueError(
+                        f"this would cut {frag} from {before} to {len(html)} characters. "
+                        "Nothing was saved. Edit one box at a time, or ask Claude if "
+                        "you meant to replace the whole page.")
+                # keep a timestamped copy regardless, so any save is reversible
+                import datetime
+                bdir = ROOT / "content" / ".backups"
+                bdir.mkdir(exist_ok=True)
+                stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+                (bdir / f"{frag}.{stamp}").write_text(
+                    target.read_text(encoding="utf-8"), encoding="utf-8")
+            target.write_text(html + "\n", encoding="utf-8")
             subprocess.run([sys.executable, "build.py"], cwd=ROOT, check=True,
                            capture_output=True)
             out = json.dumps({"ok": True, "file": f"content/{frag}"})
