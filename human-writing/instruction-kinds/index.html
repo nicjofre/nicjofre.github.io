@@ -188,13 +188,10 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
   </div>
 
   <div class="col">
-    <p>In order to test how each prompt performed, we instructed Gemma to write a 500-word piece while
-    following a specific set of directions, which were inserted in its system prompt (e.g. “You are
-    in a hurry.”). These 500-word pieces each had a counterpart written by a human, enabling us to
-    measure how they differed.</p>
-    <p>To enable this side-by-side comparison, we took the pre-existing pieces of human writing and
-    labelled them along two variables: the kind of writing they were and the subject. That label became
-    the writing request, sent to Gemma as a chat message.</p>
+    <p>To measure how well each of these conditions worked, we set up pairs: we ordered Gemma to write a 500-word piece with the condition in its system prompt, and matched it against a real human piece in the same genre on the same subject.</p>
+    
+    <p>In order to set up these pairs, we selected 75 human pieces from Reinhart's corpus and labelled them along two variables: the kind of writing it was and its subject (e.g. say an academic psychology paper about impostor syndrome in high achievers at work). That label became the writing request.</p>
+    
     <p>So, in total, one exchange looked like this:</p>
   </div>
 
@@ -211,16 +208,7 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
   </div>
 
   <div class="col">
-    
-  </div>
-
-  <div class="col">
-    <p>I have to admit that this is not a perfect way to do this — conceivably, by not giving the
-    model more detail about the piece it’s writing, we’re creating some of the difference we
-    then measure, at least on the measures that need something concrete to be specific about. But the
-    obvious alternative, having the model finish the human’s piece, answers a different question:
-    shown an example, it imitates.</p>
-  </div>
+    <p>Each one of the 160 conditions was run across the same 75 prompts (25 academic papers, 25 blog posts, 25 fiction) for 12,000 passages in total.</p></div>
 </section>
 
 <p class="pagenav"><a href="/">&#8592; All sections</a></p>

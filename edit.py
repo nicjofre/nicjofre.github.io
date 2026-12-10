@@ -312,6 +312,19 @@ def normalise(html):
         return "\n    ".join(out)
 
     html = re.sub(r"</?font[^>]*>", "", html)      # contenteditable junk
+
+    def bare_div(m):
+        """A plain <div> of text is a paragraph. Pasting into empty space makes
+        contenteditable produce one, and a div is not a text field, so the block
+        becomes uneditable the moment it is saved."""
+        inner = m.group(1)
+        if re.search(r"<(div|table|figure|ul|ol|dl|section|blockquote)\b", inner):
+            return m.group(0)                      # a wrapper, leave it alone
+        text = re.sub(r"<br\s*/?>", "", inner).replace("&nbsp;", " ").strip()
+        return f"<p>{inner.strip()}</p>" if text else ""
+
+    html = re.sub(r"<div>(.*?)</div>", bare_div, html, flags=re.S)
+    html = re.sub(r'<div class="col">\s*</div>\s*', "", html)   # empty leftovers
     html = re.sub(r"<p>(.*?)</p>", split, html, flags=re.S)
     html = re.sub(r"(&nbsp;|\s)+</p>", "</p>", html)        # trailing spaces
     html = re.sub(r"<p>\s*(<br\s*/?>)?\s*</p>\s*", "", html)  # empty paragraphs
