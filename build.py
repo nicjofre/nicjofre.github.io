@@ -11,7 +11,7 @@ SITE = "Nicolás Elías Jofré"
 
 # url, title, nav label, description, content fragment (None = index/landing), written?
 WRITING = [
-    ("/human-writing/instruction-kinds/", "Which kind of instruction works", "instruction-kinds.html", True),
+    ("/human-writing/instruction-kinds/", "Prompting", "instruction-kinds.html", True),
 ]
 
 CSS = """<style>
