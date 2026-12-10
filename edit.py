@@ -43,7 +43,8 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
   text-transform:uppercase;color:#C9C9C9;pointer-events:none}
 
 /* floating add/remove control, parked outside the content so it never gets saved */
-#edtools{position:absolute;z-index:98;display:none;gap:5px}
+#edtools{position:absolute;z-index:98;display:none;gap:5px;padding:4px 6px 10px 14px;
+  margin-left:-14px}
 #edtools button{appearance:none;border:1px solid #E0E0E0;background:#fff;border-radius:4px;
   width:25px;height:25px;cursor:pointer;color:#555;font:13px/1 -apple-system,Helvetica,Arial,sans-serif;
   padding:0;display:grid;place-items:center}
@@ -140,16 +141,33 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
   main.addEventListener('input', function(){ setDirty(true); });
 
   // park the +/x control beside whichever block you are in
+  var hideTimer=null;
   function place(el){
+    if(hideTimer){ clearTimeout(hideTimer); hideTimer=null; }
     hot=el;
     if(!el){ tools.style.display='none'; return; }
     var r=el.getBoundingClientRect();
     document.getElementById('eddel').style.display =
       el.hasAttribute('data-ed') ? '' : 'none';
     tools.style.display='flex';
-    tools.style.top=(window.scrollY+r.top-4)+'px';
-    tools.style.left=(window.scrollX+r.right+22)+'px';
+    tools.style.top=(window.scrollY+r.top-6)+'px';
+    tools.style.left=(window.scrollX+r.right+8)+'px';
   }
+  // Keep the buttons alive while the pointer is travelling towards them, and
+  // never take them away from the block you are actually typing in.
+  function scheduleHide(){
+    if(hideTimer) clearTimeout(hideTimer);
+    hideTimer=setTimeout(function(){
+      if(hot && hot.contains(document.activeElement)) return;   // still editing
+      if(hot && hot===document.activeElement) return;
+      tools.style.display='none'; hot=null;
+    }, 400);
+  }
+  tools.addEventListener('mouseenter', function(){
+    if(hideTimer){ clearTimeout(hideTimer); hideTimer=null; }
+  });
+  tools.addEventListener('mouseleave', scheduleHide);
+  main.addEventListener('mouseleave', scheduleHide);
   function nearest(t){
     // a figcaption lives inside the figure; treat the figure as the block
     var cap=t.closest && t.closest('figcaption');
@@ -157,7 +175,8 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
     return (t.closest && (t.closest('[data-ed]') || t.closest('[data-locked]'))) || null;
   }
   main.addEventListener('mouseover', function(e){
-    var el=nearest(e.target); if(el) place(el);
+    var el=nearest(e.target);
+    if(el) place(el); else scheduleHide();
   });
   main.addEventListener('focusin', function(e){
     var el=nearest(e.target); if(el) place(el);
