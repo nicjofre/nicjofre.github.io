@@ -91,17 +91,26 @@ h2{font-size:26px;font-weight:600;line-height:1.26;letter-spacing:-.02em;margin:
   max-width:26ch;text-wrap:balance}
 
 figure{margin:56px 0;max-width:860px}
-.tabs{margin:8px 0 0}
-.tablist{display:flex;flex-wrap:wrap;gap:28px;border-bottom:1px solid var(--rule);margin-bottom:44px}
-.tablist button{appearance:none;background:none;border:0;padding:0 0 13px;margin:0;cursor:pointer;
-  font:inherit;font-size:16px;color:var(--ink3);position:relative;white-space:nowrap}
-.tablist button:hover{color:var(--ink2)}
-.tablist button[aria-selected="true"]{color:var(--ink);font-weight:600}
-.tablist button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;
-  height:2px;background:var(--ink)}
-.tablist button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.tabs{margin:8px 0 0;max-width:700px}
+/* notebook tabs: each one a card with its top corners rounded, sitting on the
+   edge of the page below; the open one has no bottom edge, so it joins the page */
+.tablist{display:flex;flex-wrap:wrap;gap:3px;border-bottom:1px solid var(--rule);
+  padding-left:4px;margin-bottom:0}
+.tablist button{appearance:none;cursor:pointer;font:inherit;font-size:14.5px;
+  color:var(--ink3);background:#F7F7F7;white-space:nowrap;
+  border:1px solid var(--rule);border-bottom:0;border-radius:7px 7px 0 0;
+  padding:9px 17px 8px;margin-bottom:-1px;position:relative;top:3px;
+  transition:background .12s,color .12s,top .12s}
+.tablist button:hover{background:#FCFCFC;color:var(--ink2);top:1px}
+.tablist button[aria-selected="true"]{background:var(--paper);color:var(--ink);font-weight:600;
+  top:0;padding-bottom:9px;box-shadow:0 1px 0 0 var(--paper)}
+.tablist button:focus-visible{outline:1px solid var(--ink);outline-offset:-3px}
+.panel{padding:38px 0 0}
 .panel[hidden]{display:none}
-@media (max-width:640px){.tablist{gap:18px}.tablist button{font-size:15px}}
+@media (max-width:640px){
+  .tablist{gap:2px;padding-left:0}
+  .tablist button{font-size:13.5px;padding:8px 11px 7px}
+}
 .tblwrap{margin:44px 0;max-width:860px;overflow-x:auto}
 .turns{margin:36px 0;max-width:700px;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .turns .turn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0;border-top:1px solid var(--rule)}
