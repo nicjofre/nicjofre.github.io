@@ -47,6 +47,14 @@ strong{font-weight:600}
 .rail a:hover{color:var(--ink);border-bottom-color:var(--ink3)}
 .rail a[aria-current="page"]{color:var(--ink);font-weight:600}
 .rail a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.rail .row{display:flex;align-items:baseline;gap:7px}
+.rail .tog{appearance:none;background:none;border:0;padding:2px 3px;margin:0;cursor:pointer;
+  color:var(--ink3);font:inherit;font-size:10px;line-height:1;border-radius:2px}
+.rail .tog:hover{color:var(--ink)}
+.rail .tog:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.rail .tog svg{display:block;width:9px;height:9px;transition:transform .14s ease}
+.rail .tog[aria-expanded="false"] svg{transform:rotate(-90deg)}
+@media (prefers-reduced-motion:reduce){.rail .tog svg{transition:none}}
 .rail .sub{margin:10px 0 14px;padding-left:13px;border-left:1px solid var(--rule);gap:7px}
 .rail .sub a{font-size:13.5px;line-height:1.35;display:inline-block}
 .rail .sub .soon{font-size:13.5px;line-height:1.35;color:#C2C2C2}
@@ -95,27 +103,60 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
 
 
 def rail(url):
-    """Left rail. The writing sub-list only unfolds while you are inside it."""
+    """Left rail. The writing sub-list is a disclosure: open by default while you
+    are inside that area, and the viewer's own choice is remembered after that."""
     inside = url == "/" or url.startswith("/human-writing/")
     def top(href, label):
         cur = ' aria-current="page"' if url == href else ""
-        return f'    <li><a href="{href}"{cur}>{label}</a></li>'
+        return f'      <li><a href="{href}"{cur}>{label}</a></li>'
+    caret = ('<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false">'
+             '<path d="M2 3.5 L5 7 L8 3.5" fill="none" stroke="currentColor" '
+             'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    cur_top = ' aria-current="page"' if url == "/" else ""
+    exp = "true" if inside else "false"
     out = ['<aside class="rail">',
            f'  <p class="mark"><a href="/">{SITE}</a></p>',
            '  <nav aria-label="Sections">',
            '    <ul>',
-           top("/", "Human writing")]
-    if inside:
-        out.append('      <li><ul class="sub">')
-        for href, label, frag, written in WRITING:
-            if written:
-                cur = ' aria-current="page"' if url == href else ""
-                out.append(f'        <li><a href="{href}"{cur}>{label}</a></li>')
-            else:
-                out.append(f'        <li><span class="soon">{label}</span></li>')
-        out.append('      </ul></li>')
-    out += [top("/about/", "About"), '    </ul>', '  </nav>', '</aside>']
+           '      <li>',
+           '        <span class="row">',
+           f'          <a href="/"{cur_top}>Human writing</a>',
+           f'          <button class="tog" type="button" aria-expanded="{exp}" '
+           f'aria-controls="writing-sub" aria-label="Show or hide the sections">{caret}</button>',
+           '        </span>',
+           f'        <ul class="sub" id="writing-sub"{"" if inside else " hidden"}>']
+    for href, label, frag, written in WRITING:
+        if written:
+            cur = ' aria-current="page"' if url == href else ""
+            out.append(f'          <li><a href="{href}"{cur}>{label}</a></li>')
+        else:
+            out.append(f'          <li><span class="soon">{label}</span></li>')
+    out += ['        </ul>', '      </li>',
+            top("/about/", "About"), '    </ul>', '  </nav>', '</aside>']
     return "\n".join(out)
+
+
+RAIL_JS = """<script>
+(function(){
+  var btn = document.querySelector('.rail .tog');
+  var sub = document.getElementById('writing-sub');
+  if (!btn || !sub) return;
+  var KEY = 'rail.writing.open';
+  function set(open){
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    sub.hidden = !open;
+  }
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved !== null) set(saved === '1');
+  } catch (e) {}
+  btn.addEventListener('click', function(){
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    set(open);
+    try { localStorage.setItem(KEY, open ? '1' : '0'); } catch (e) {}
+  });
+})();
+</script>"""
 
 
 def page(url, title, desc, main, extra=""):
@@ -138,6 +179,7 @@ def page(url, title, desc, main, extra=""):
 {main}
 </main>
 </div>
+{RAIL_JS}
 {extra}
 </body>
 </html>
