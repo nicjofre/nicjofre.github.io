@@ -85,18 +85,16 @@ h2{font-size:26px;font-weight:600;line-height:1.26;letter-spacing:-.02em;margin:
 
 figure{margin:56px 0;max-width:860px}
 .tblwrap{margin:44px 0;max-width:860px;overflow-x:auto}
-table.tbl{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
-table.tbl th,table.tbl td{text-align:left;vertical-align:top;padding:11px 18px 11px 0;
+table.tbl{border-collapse:collapse;width:100%;max-width:700px;font-size:15px;line-height:1.55}
+table.tbl th,table.tbl td{text-align:left;vertical-align:top;padding:13px 0;
   border-bottom:1px solid var(--rule)}
 table.tbl thead th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;
   color:var(--ink3);font-weight:400;border-bottom-color:var(--ink)}
-table.tbl td:first-child{white-space:nowrap;font-weight:600}
-table.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);
-  font-size:13.5px;white-space:nowrap;padding-right:0}
+table.tbl th:first-child,table.tbl td:first-child{width:170px;white-space:nowrap;
+  font-weight:600;padding-right:28px}
+table.tbl th:last-child,table.tbl td:last-child{padding-right:0}
 table.tbl tr.ctrl td{color:var(--ink3)}
 table.tbl tr.ctrl td:first-child{font-weight:400}
-table.tbl caption{caption-side:bottom;text-align:left;font-size:13.5px;line-height:1.6;
-  color:var(--ink3);padding-top:20px;max-width:58ch}
 figure img.shot{border-radius:3px;display:block}
 figcaption{font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:24px;max-width:58ch}
 svg{display:block;width:100%;height:auto}
@@ -156,21 +154,16 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
 
   <div class="tblwrap">
     <table class="tbl">
-      <caption>Lower is closer to the human writer who wrote on the same topic; 0 would be a match.
-      Twenty instructions per row, each scored across 75 topics. The controls sit at
-      <span class="num">0.527</span> with a spread of <span class="num">0.019</span>, and that spread
-      is the yardstick &#8212; a difference smaller than it is not a difference. Scored on the sweep&#8217;s
-      own composite, which used two of the measure sets rather than all five.</caption>
-      <thead><tr><th>Category</th><th>Hypothesis</th><th>Distance</th></tr></thead>
+      <thead><tr><th>Category</th><th>Hypothesis</th></tr></thead>
       <tbody>
-      <tr><td>Occupation</td><td>If composition is a professional skill, naming professions that require clear writing might move the prose toward human</td><td class="n">0.519</td></tr>
-      <tr><td>Identity</td><td>Naming a life stage or a background results in differences</td><td class="n">0.458</td></tr>
-      <tr><td>Disposition</td><td>Certain temperaments are more aligned with human writing</td><td class="n">0.504</td></tr>
-      <tr><td>State</td><td>States that prioritise succinctness (e.g. &#8220;you are in a hurry&#8221;) move the prose</td><td class="n">0.503</td></tr>
-      <tr><td>Writer</td><td>Good writing is imitable</td><td class="n">0.494</td></tr>
-      <tr><td>Reader</td><td>Style is shaped by the expectation of audience</td><td class="n">0.484</td></tr>
-      <tr><td>Instruction</td><td>Name the habit and ask for it to stop &#8212; the position Anthropic&#8217;s own guidance takes</td><td class="n">0.491</td></tr>
-      <tr class="ctrl"><td>Control</td><td>None. Twenty deliberately irrelevant instructions, there to measure what no effect looks like</td><td class="n">0.527</td></tr>
+      <tr><td>Occupation</td><td>If composition is a professional skill, naming professions that require clear writing might move the prose toward human</td></tr>
+      <tr><td>Identity</td><td>Naming a life stage or a background results in differences</td></tr>
+      <tr><td>Disposition</td><td>Certain temperaments are more aligned with human writing</td></tr>
+      <tr><td>State</td><td>States that prioritise succinctness (e.g. &#8220;you are in a hurry&#8221;) move the prose</td></tr>
+      <tr><td>Writer</td><td>Good writing is imitable</td></tr>
+      <tr><td>Reader</td><td>Style is shaped by the expectation of audience</td></tr>
+      <tr><td>Instruction</td><td>Name the habit and ask for it to stop &#8212; the position Anthropic&#8217;s own guidance takes</td></tr>
+      <tr class="ctrl"><td>Control</td><td>None. Twenty deliberately irrelevant instructions, there to measure what no effect looks like</td></tr>
       </tbody>
     </table>
   </div>

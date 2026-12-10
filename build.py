@@ -91,18 +91,16 @@ h2{font-size:26px;font-weight:600;line-height:1.26;letter-spacing:-.02em;margin:
 
 figure{margin:56px 0;max-width:860px}
 .tblwrap{margin:44px 0;max-width:860px;overflow-x:auto}
-table.tbl{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
-table.tbl th,table.tbl td{text-align:left;vertical-align:top;padding:11px 18px 11px 0;
+table.tbl{border-collapse:collapse;width:100%;max-width:700px;font-size:15px;line-height:1.55}
+table.tbl th,table.tbl td{text-align:left;vertical-align:top;padding:13px 0;
   border-bottom:1px solid var(--rule)}
 table.tbl thead th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;
   color:var(--ink3);font-weight:400;border-bottom-color:var(--ink)}
-table.tbl td:first-child{white-space:nowrap;font-weight:600}
-table.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);
-  font-size:13.5px;white-space:nowrap;padding-right:0}
+table.tbl th:first-child,table.tbl td:first-child{width:170px;white-space:nowrap;
+  font-weight:600;padding-right:28px}
+table.tbl th:last-child,table.tbl td:last-child{padding-right:0}
 table.tbl tr.ctrl td{color:var(--ink3)}
 table.tbl tr.ctrl td:first-child{font-weight:400}
-table.tbl caption{caption-side:bottom;text-align:left;font-size:13.5px;line-height:1.6;
-  color:var(--ink3);padding-top:20px;max-width:58ch}
 figure img.shot{border-radius:3px;display:block}
 figcaption{font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:24px;max-width:58ch}
 svg{display:block;width:100%;height:auto}
