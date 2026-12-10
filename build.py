@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Builds the site. Plain HTML out, no dependencies: `python3 build.py`.
+
+Everything that repeats across pages lives here once — the stylesheet and the
+left rail. Page prose lives in content/*.html as bare fragments.
+Add a page by adding an entry to PAGES.
+"""
+import os, pathlib
+
+SITE = "Nicolas Jofre"
+
+# url, title, nav label, description, content fragment (None = index/landing), written?
+WRITING = [
+    ("/human-writing/what-gets-counted/",   "What gets counted, and why those things", None,                      False),
+    ("/human-writing/instruction-kinds/",   "Which kind of instruction works",          "instruction-kinds.html",  True),
+    ("/human-writing/what-reaches/",        "What an instruction can reach",            None,                      False),
+    ("/human-writing/naming-the-habit/",    "Naming the habit directly",                None,                      False),
+    ("/human-writing/reaching-inside/",     "Reaching inside the model",                None,                      False),
+    ("/human-writing/limits/",              "What none of this establishes",            None,                      False),
+]
+
+CSS = """<style>
+/* Plain, white, no webfonts. Every colour stated explicitly. */
+:root{
+  --paper:#FFFFFF; --ink:#1A1A1A; --ink2:#595959; --ink3:#8C8C8C;
+  --rule:#E6E6E6; --band:#F2F2F2; --dot:#1A1A1A;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --col:620px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+[hidden]{display:none!important}
+p{margin:0 0 1.45em}
+strong{font-weight:600}
+
+.shell{display:grid;grid-template-columns:214px minmax(0,1fr);gap:64px;
+  max-width:1170px;margin:0 auto;padding-inline:28px;padding-block:52px 180px}
+.rail{position:sticky;top:52px;align-self:start}
+.rail .mark{font-size:15px;font-weight:600;letter-spacing:-.005em;margin:0 0 30px}
+.rail .mark a{color:var(--ink);text-decoration:none}
+.rail ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rail a{color:var(--ink2);text-decoration:none;font-size:15px;border-bottom:1px solid transparent}
+.rail a:hover{color:var(--ink);border-bottom-color:var(--ink3)}
+.rail a[aria-current="page"]{color:var(--ink);font-weight:600}
+.rail a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.rail .sub{margin:10px 0 14px;padding-left:13px;border-left:1px solid var(--rule);gap:7px}
+.rail .sub a{font-size:13.5px;line-height:1.35;display:inline-block}
+.rail .sub .soon{font-size:13.5px;line-height:1.35;color:#C2C2C2}
+
+.col{max-width:var(--col)}
+.masthead{margin-bottom:96px}
+.masthead h1{font-size:clamp(29px,4.4vw,40px);font-weight:600;line-height:1.14;letter-spacing:-.025em;
+  margin:0 0 26px;text-wrap:balance;max-width:17ch}
+.masthead .lede{font-size:19px;line-height:1.52;color:var(--ink2);max-width:52ch;margin:0 0 32px}
+.byline{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink3);margin:0}
+
+.contents{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:var(--col)}
+.contents a{color:var(--ink);text-decoration:none;font-size:17px;border-bottom:1px solid transparent}
+.contents a:hover{border-bottom-color:var(--ink3)}
+.contents .soon{color:var(--ink3)}
+.contents .soon em{font-style:normal;font-family:var(--mono);font-size:12.5px;color:#B5B5B5}
+
+section{margin-bottom:0}
+.secmark{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink3);margin:0 0 22px}
+h2{font-size:26px;font-weight:600;line-height:1.26;letter-spacing:-.02em;margin:0 0 30px;
+  max-width:26ch;text-wrap:balance}
+
+figure{margin:56px 0;max-width:860px}
+figcaption{font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:24px;max-width:58ch}
+svg{display:block;width:100%;height:auto}
+
+.num{font-family:var(--mono);font-size:.88em}
+.pull{font-size:19px;line-height:1.5;color:var(--ink);margin:46px 0;max-width:46ch}
+.pagenav{margin-top:104px;font-size:15px}
+.pagenav a{color:var(--ink2);text-decoration:none;border-bottom:1px solid transparent}
+.pagenav a:hover{color:var(--ink);border-bottom-color:var(--ink3)}
+
+#tip{position:fixed;pointer-events:none;opacity:0;transition:opacity .09s;background:var(--paper);
+  border:1px solid var(--rule);padding:8px 11px;max-width:280px;font-size:13px;line-height:1.42;z-index:9}
+#tip .v{font-family:var(--mono);font-size:11px;color:var(--ink3);display:block;margin-top:3px}
+
+footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
+
+@media (max-width:860px){
+  body{font-size:16.5px}
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;padding-block:36px 104px;padding-inline:20px}
+  .rail{position:static;margin-bottom:56px}
+  .masthead{margin-bottom:64px}
+}
+</style>"""
+
+
+def rail(url):
+    """Left rail. The writing sub-list only unfolds while you are inside it."""
+    inside = url == "/" or url.startswith("/human-writing/")
+    def top(href, label):
+        cur = ' aria-current="page"' if url == href else ""
+        return f'    <li><a href="{href}"{cur}>{label}</a></li>'
+    out = ['<aside class="rail">',
+           f'  <p class="mark"><a href="/">{SITE}</a></p>',
+           '  <nav aria-label="Sections">',
+           '    <ul>',
+           top("/", "Human writing")]
+    if inside:
+        out.append('      <li><ul class="sub">')
+        for href, label, frag, written in WRITING:
+            if written:
+                cur = ' aria-current="page"' if url == href else ""
+                out.append(f'        <li><a href="{href}"{cur}>{label}</a></li>')
+            else:
+                out.append(f'        <li><span class="soon">{label}</span></li>')
+        out.append('      </ul></li>')
+    out += [top("/about/", "About"), '    </ul>', '  </nav>', '</aside>']
+    return "\n".join(out)
+
+
+def page(url, title, desc, main, extra=""):
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{desc}">
+<meta name="author" content="{SITE}">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>{title}</title>
+{CSS}
+</head>
+<body>
+<div class="shell">
+{rail(url)}
+<main>
+{main}
+</main>
+</div>
+{extra}
+</body>
+</html>
+"""
+
+
+def write(url, html):
+    p = pathlib.Path("." + url.rstrip("/") + "/index.html") if url != "/" else pathlib.Path("index.html")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(html, encoding="utf-8")
+    return str(p)
+
+
+def read(name):
+    return pathlib.Path("content", name).read_text(encoding="utf-8")
+
+
+def main():
+    built = []
+    tooltip = read("_tooltip.html")
+
+    # landing: Human writing
+    items = []
+    for href, label, frag, written in WRITING:
+        if written:
+            items.append(f'    <li><a href="{href}">{label}</a></li>')
+        else:
+            items.append(f'    <li class="soon">{label} <em>not written yet</em></li>')
+    landing = f"""<header class="masthead">
+  <h1>Distance from the human</h1>
+  <p class="lede">A month spent measuring how machine writing differs from the writing of specific
+  people, and then trying to close the gap &#8212; first by asking the model, then by reaching inside
+  it.</p>
+  <p class="byline">December 2026</p>
+</header>
+
+<ol class="contents">
+{chr(10).join(items)}
+</ol>
+
+<footer>
+  <p>Measurements against 8,290 human documents from Reinhart&#8217;s corpus; one open-weights model;
+  all code and data recorded.</p>
+</footer>"""
+    built.append(write("/", page("/", f"{SITE} — Human writing",
+        "Measuring how machine writing differs from the writing of specific people, and what closes the gap.",
+        landing)))
+
+    # one page per written section
+    written_urls = [w for w in WRITING if w[3]]
+    for i, (href, label, frag, _) in enumerate(written_urls):
+        body = read(frag)
+        nxt = written_urls[i + 1] if i + 1 < len(written_urls) else None
+        foot = '<p class="pagenav"><a href="/">&#8592; All sections</a>'
+        if nxt:
+            foot += f' &#183; <a href="{nxt[0]}">{nxt[1]} &#8594;</a>'
+        foot += "</p>"
+        built.append(write(href, page(href, f"{SITE} — {label}",
+                                      label, body + "\n" + foot, tooltip)))
+
+    about = """<header class="masthead">
+  <h1>About</h1>
+  <p class="lede">Replace this with whatever you want it to say.</p>
+</header>
+
+<div class="col">
+  <p>Placeholder. Edit <span class="num">content/about.html</span>, then run
+  <span class="num">python3 build.py</span>.</p>
+</div>"""
+    pathlib.Path("content/about.html").write_text(about, encoding="utf-8") \
+        if not pathlib.Path("content/about.html").exists() else None
+    built.append(write("/about/", page("/about/", f"{SITE} — About",
+                                       f"About {SITE}.", read("about.html"))))
+
+    for b in built:
+        print("  ", b)
+    print(f"built {len(built)} pages")
+
+
+if __name__ == "__main__":
+    main()
