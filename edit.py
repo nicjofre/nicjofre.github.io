@@ -250,6 +250,7 @@ def normalise(html):
                 out.append("<p>" + txt.strip() + "</p>")
         return "\n    ".join(out)
 
+    html = re.sub(r"</?font[^>]*>", "", html)      # contenteditable junk
     html = re.sub(r"<p>(.*?)</p>", split, html, flags=re.S)
     html = re.sub(r"(&nbsp;|\s)+</p>", "</p>", html)        # trailing spaces
     html = re.sub(r"<p>\s*(<br\s*/?>)?\s*</p>\s*", "", html)  # empty paragraphs

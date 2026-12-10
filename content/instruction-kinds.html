@@ -1,7 +1,7 @@
 <section id="kinds">
   <div class="col">
     <h2>Humanmaxxing through prompts</h2>
-    <p>There are unlimited ways to prompt against AI-slop and just as many recommendations for how to do it successfully.&nbsp;<font face="var(--sans)">Anthropic's prompting guide for Fable 5.1 (see below) recommends that users prompt against "mannered prose" - and they suggest two versions - a short instruction, and a longer, more elaborate prompt that </font>multiple<font face="var(--sans)">&nbsp;variations of the same direction.&nbsp;</font></p>
+    <p>There are unlimited ways to prompt against AI-slop and just as many recommendations for how to do it successfully.&nbsp;Anthropic's prompting guide for Fable 5.1 (see below) recommends that users prompt against "mannered prose", noting that both long and short variants&nbsp;of this instruction&nbsp;can&nbsp;work.&nbsp;</p>
     
     
 
@@ -10,10 +10,27 @@
          density. It describes mannered prose as an anti-pattern and gives a block of instruction text
          to paste into a prompt, plus a one-line version: Please remove all mannered prose.">
     
-  </figure>
+  </figure><p>My first mission is to determine which kinds of prompts are most effective at moving writing toward a human voice. In order to do this, I hypothesized 6 different instruction styles, and ran a 7th control condition alongside them where I gave the model random instructions (e.g. TO DO) . Basically, the instructions are intended to test the kinds of things that would move a human - for instance, if the model is told it's in a hurry, does that change things? I was bullish "states" as a mover but (spoiler alert) it flopped.</p>
 
-    <p></p>
-
-    
+  <div class="tblwrap">
+    <table class="tbl">
+      <caption>Lower is closer to the human writer who wrote on the same topic; 0 would be a match.
+      Twenty instructions per row, each scored across 75 topics. The controls sit at
+      <span class="num">0.527</span> with a spread of <span class="num">0.019</span>, and that spread
+      is the yardstick &#8212; a difference smaller than it is not a difference. Scored on the sweep&#8217;s
+      own composite, which used two of the measure sets rather than all five.</caption>
+      <thead><tr><th>Category</th><th>Hypothesis</th><th>Distance</th></tr></thead>
+      <tbody>
+      <tr><td>Occupation</td><td>If composition is a professional skill, naming professions that require clear writing might move the prose toward human</td><td class="n">0.519</td></tr>
+      <tr><td>Identity</td><td>Naming a life stage or a background results in differences</td><td class="n">0.458</td></tr>
+      <tr><td>Disposition</td><td>Certain temperaments are more aligned with human writing</td><td class="n">0.504</td></tr>
+      <tr><td>State</td><td>States that prioritise succinctness (e.g. &#8220;you are in a hurry&#8221;) move the prose</td><td class="n">0.503</td></tr>
+      <tr><td>Writer</td><td>Good writing is imitable</td><td class="n">0.494</td></tr>
+      <tr><td>Reader</td><td>Style is shaped by the expectation of audience</td><td class="n">0.484</td></tr>
+      <tr><td>Instruction</td><td>Name the habit and ask for it to stop &#8212; the position Anthropic&#8217;s own guidance takes</td><td class="n">0.491</td></tr>
+      <tr class="ctrl"><td>Control</td><td>None. Twenty deliberately irrelevant instructions, there to measure what no effect looks like</td><td class="n">0.527</td></tr>
+      </tbody>
+    </table>
   </div>
+</div>
 </section>
