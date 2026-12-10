@@ -256,6 +256,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if "__save" in (args[0] if args else ""):
             sys.stderr.write("  saved\n")
 
+    def end_headers(self):
+        # nothing from the editor should ever be cached, images included
+        self.send_header("Cache-Control", "no-store, must-revalidate")
+        super().end_headers()
+
     def do_GET(self):
         path = urllib.parse.urlparse(self.path).path
         if path.endswith("/"):
@@ -273,7 +278,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(body)
             return
