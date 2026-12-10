@@ -251,6 +251,12 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
     p.appendChild(moved);
     if(!p.textContent.trim() && !p.querySelector('img')) p.innerHTML='';
     block.parentNode.insertBefore(p, block.nextSibling);
+    // a panel or column with nothing in it still needs somewhere to click
+    main.querySelectorAll('.panel, .col').forEach(function(box){
+      if(box.querySelector('p,h1,h2,h3,figcaption,blockquote')) return;
+      if(box.closest('.pagenav')) return;
+      box.appendChild(document.createElement('p'));
+    });
     mark();
     var nr=document.createRange(); nr.setStart(p,0); nr.collapse(true);
     sel.removeAllRanges(); sel.addRange(nr); p.focus();
