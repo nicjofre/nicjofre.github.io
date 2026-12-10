@@ -180,6 +180,14 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
   <h1>Results</h1>
 </header>
 
+<div class="tabs" data-tabs="">
+  <div class="tablist" role="tablist" aria-label="Results">
+      <button type="button" role="tab" id="tab-dumbing" aria-controls="panel-dumbing" aria-selected="true" tabindex="0">“Dumbing” works</button>
+      <button type="button" role="tab" id="tab-intensity" aria-controls="panel-intensity" aria-selected="false" tabindex="-1">Intensity</button>
+      <button type="button" role="tab" id="tab-stacking" aria-controls="panel-stacking" aria-selected="false" tabindex="-1">Stacking</button>
+      <button type="button" role="tab" id="tab-quality" aria-controls="panel-quality" aria-selected="false" tabindex="-1">Quality</button>
+  </div>
+    <div class="panel" id="panel-dumbing" role="tabpanel" aria-labelledby="tab-dumbing">
 <div class="col">
   <p>There is no magic prompt. I ran 160 of them, chosen to be as unalike as I could make them, and
   what came back is a slope rather than a set of discoveries &#8212; every instruction a fraction
@@ -201,15 +209,6 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
   reasonably type is indistinguishable from telling the model it owns a bicycle, and the part that
   isn&#8217;t arrives gradually rather than as a trick someone could have told you.</p>
 </div>
-
-<div class="tabs" data-tabs="">
-  <div class="tablist" role="tablist" aria-label="Results">
-      <button type="button" role="tab" id="tab-dumbing" aria-controls="panel-dumbing" aria-selected="true" tabindex="0">“Dumbing” works</button>
-      <button type="button" role="tab" id="tab-intensity" aria-controls="panel-intensity" aria-selected="false" tabindex="-1">Intensity</button>
-      <button type="button" role="tab" id="tab-stacking" aria-controls="panel-stacking" aria-selected="false" tabindex="-1">Stacking</button>
-      <button type="button" role="tab" id="tab-quality" aria-controls="panel-quality" aria-selected="false" tabindex="-1">Quality</button>
-  </div>
-    <div class="panel" id="panel-dumbing" role="tabpanel" aria-labelledby="tab-dumbing">
       </div>
     <div class="panel" id="panel-intensity" role="tabpanel" aria-labelledby="tab-intensity" hidden="">
       </div>
