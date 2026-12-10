@@ -124,7 +124,8 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
       var parent = el.parentElement;
       if(!parent) return;
       // only top-level blocks inside a column or the section itself
-      if(!(parent.classList.contains('col')||parent.tagName==='SECTION'||parent.tagName==='MAIN')) return;
+      if(!(parent.classList.contains('col')||parent.classList.contains('panel')
+           ||parent.tagName==='SECTION'||parent.tagName==='MAIN')) return;
       if(el.querySelector('[data-ed]') && el.tagName!=='FIGURE') {
         // a wrapper whose children are already fields - leave it alone
         if(el.tagName==='DIV' && !el.classList.contains('tblwrap')) return;
@@ -253,7 +254,9 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
     block.parentNode.insertBefore(p, block.nextSibling);
     // a panel or column with nothing in it still needs somewhere to click
     main.querySelectorAll('.panel, .col').forEach(function(box){
-      if(box.querySelector('p,h1,h2,h3,figcaption,blockquote')) return;
+      var own = [].slice.call(box.querySelectorAll('p,h1,h2,h3,blockquote'))
+                 .filter(function(n){ return !n.closest('figure'); });
+      if(own.length) return;
       if(box.closest('.pagenav')) return;
       box.appendChild(document.createElement('p'));
     });
