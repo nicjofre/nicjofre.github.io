@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Results">
+<meta name="author" content="Nicolás Elías Jofré">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Nicolás Elías Jofré — Results</title>
+<style>
+/* Plain, white, no webfonts. Every colour stated explicitly. */
+:root{
+  --paper:#FFFFFF; --ink:#1A1A1A; --ink2:#595959; --ink3:#8C8C8C;
+  --rule:#E6E6E6; --band:#F2F2F2; --dot:#1A1A1A;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --col:620px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+[hidden]{display:none!important}
+p{margin:0 0 1.45em}
+strong{font-weight:600}
+
+.shell{display:grid;grid-template-columns:214px minmax(0,1fr);gap:64px;
+  max-width:1170px;margin:0 auto;padding-inline:28px;padding-block:52px 180px}
+.rail{position:sticky;top:52px;align-self:start}
+.rail .mark{font-size:15px;font-weight:600;letter-spacing:-.005em;margin:0 0 30px}
+.rail .mark a{color:var(--ink);text-decoration:none}
+.rail ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rail a{color:var(--ink2);text-decoration:none;font-size:15px;border-bottom:1px solid transparent}
+.rail a:hover{color:var(--ink);border-bottom-color:var(--ink3)}
+.rail a[aria-current="page"]{color:var(--ink);font-weight:600}
+.rail a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.rail .row{display:flex;align-items:baseline;gap:7px}
+.rail .rowbtn{appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;
+  font:inherit;font-size:15px;color:var(--ink2);display:flex;align-items:baseline;gap:7px;
+  text-align:left;border-bottom:1px solid transparent}
+.rail .rowbtn:hover{color:var(--ink)}
+.rail .rowbtn.here{color:var(--ink);font-weight:600}
+.rail .rowbtn:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.rail .rowbtn svg{display:block;width:9px;height:9px;color:var(--ink3);transition:transform .14s ease}
+.rail .rowbtn[aria-expanded="false"] svg{transform:rotate(-90deg)}
+@media (prefers-reduced-motion:reduce){.rail .rowbtn svg{transition:none}}
+.rail .tog{appearance:none;background:none;border:0;padding:2px 3px;margin:0;cursor:pointer;
+  color:var(--ink3);font:inherit;font-size:10px;line-height:1;border-radius:2px}
+.rail .tog:hover{color:var(--ink)}
+.rail .tog:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.rail .tog svg{display:block;width:9px;height:9px;transition:transform .14s ease}
+.rail .tog[aria-expanded="false"] svg{transform:rotate(-90deg)}
+@media (prefers-reduced-motion:reduce){.rail .tog svg{transition:none}}
+.rail .subwrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .24s ease}
+.rail .subwrap[data-open="false"]{grid-template-rows:0fr}
+.rail .subwrap > div{overflow:hidden}
+.rail .subwrap[data-open="false"] > div{visibility:hidden;transition:visibility 0s .24s}
+@media (prefers-reduced-motion:reduce){
+  .rail .subwrap{transition:none}
+  .rail .subwrap[data-open="false"] > div{transition:none}
+}
+.rail .sub{margin:10px 0 14px;padding-left:13px;border-left:1px solid var(--rule);gap:7px}
+.rail .sub a{font-size:13.5px;line-height:1.35;display:inline-block}
+.rail .sub .soon{font-size:13.5px;line-height:1.35;color:#C2C2C2}
+
+.col{max-width:var(--col)}
+.masthead{margin-bottom:96px}
+.masthead h1{font-size:clamp(29px,4.4vw,40px);font-weight:600;line-height:1.14;letter-spacing:-.025em;
+  margin:0 0 26px;text-wrap:balance;max-width:17ch}
+.masthead .lede{font-size:19px;line-height:1.52;color:var(--ink2);max-width:52ch;margin:0 0 32px}
+.byline{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink3);margin:0}
+
+.contents{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:var(--col)}
+.contents a{color:var(--ink);text-decoration:none;font-size:17px;border-bottom:1px solid transparent}
+.contents a:hover{border-bottom-color:var(--ink3)}
+.contents .soon{color:var(--ink3)}
+.contents .soon em{font-style:normal;font-family:var(--mono);font-size:12.5px;color:#B5B5B5}
+
+section{margin-bottom:0}
+.secmark{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink3);margin:0 0 22px}
+h2{font-size:26px;font-weight:600;line-height:1.26;letter-spacing:-.02em;margin:0 0 30px;
+  max-width:26ch;text-wrap:balance}
+
+figure{margin:56px 0;max-width:860px}
+.tblwrap{margin:44px 0;max-width:860px;overflow-x:auto}
+.turns{margin:36px 0;max-width:700px;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.turns .turn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0;border-top:1px solid var(--rule)}
+.turns .turn:first-child{border-top:0}
+.turns .who{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink3);padding:15px 0 15px 18px}
+.turns .said{padding:14px 18px 14px 0;font-size:14.5px;line-height:1.6}
+.turns .said em{font-style:normal;color:var(--ink3)}
+dl.exlist{margin:40px 0;max-width:700px;display:grid;grid-template-columns:150px minmax(0,1fr);
+  gap:0;align-items:baseline}
+dl.exlist dt{font-weight:600;font-size:15px;padding:12px 24px 12px 0;
+  border-top:1px solid var(--rule)}
+dl.exlist dd{margin:0;padding:12px 0;font-size:14px;line-height:1.75;color:var(--ink2);
+  border-top:1px solid var(--rule);font-family:var(--mono)}
+dl.exlist dt.first,dl.exlist dd.first{border-top:0}
+blockquote.instr{margin:32px 0;max-width:640px;padding-left:20px;
+  border-left:2px solid var(--rule);font-size:15px;line-height:1.6;color:var(--ink2)}
+p.exnote{font-size:14px;color:var(--ink3);max-width:58ch;margin:28px 0 0}
+table.tbl{border-collapse:collapse;width:100%;max-width:700px;font-size:15px;line-height:1.55}
+table.tbl th,table.tbl td{text-align:left;vertical-align:top;padding:13px 0;
+  border-bottom:1px solid var(--rule)}
+table.tbl thead th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--ink3);font-weight:400;border-bottom-color:var(--ink)}
+table.tbl th:first-child,table.tbl td:first-child{width:170px;white-space:nowrap;
+  font-weight:600;padding-right:28px}
+table.tbl th:last-child,table.tbl td:last-child{padding-right:0}
+table.tbl tr.ctrl td{color:var(--ink3)}
+table.tbl tr.ctrl td:first-child{font-weight:400}
+figure img.shot{border-radius:3px;display:block}
+figcaption{font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:24px;max-width:58ch}
+svg{display:block;width:100%;height:auto}
+
+.num{font-family:var(--mono);font-size:.88em}
+.pull{font-size:19px;line-height:1.5;color:var(--ink);margin:46px 0;max-width:46ch}
+.pagenav{margin-top:104px;font-size:15px}
+.pagenav a{color:var(--ink2);text-decoration:none;border-bottom:1px solid transparent}
+.pagenav a:hover{color:var(--ink);border-bottom-color:var(--ink3)}
+
+#tip{position:fixed;pointer-events:none;opacity:0;transition:opacity .09s;background:var(--paper);
+  border:1px solid var(--rule);padding:8px 11px;max-width:280px;font-size:13px;line-height:1.42;z-index:9}
+#tip .v{font-family:var(--mono);font-size:11px;color:var(--ink3);display:block;margin-top:3px}
+
+footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
+
+@media (max-width:860px){
+  body{font-size:16.5px}
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;padding-block:36px 104px;padding-inline:20px}
+  .rail{position:static;margin-bottom:56px}
+  .masthead{margin-bottom:64px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+  <p class="mark"><a href="/">Nicolás Elías Jofré</a></p>
+  <nav aria-label="Sections">
+    <ul>
+      <li>
+        <button class="rowbtn" type="button" aria-expanded="true" aria-controls="writing-sub"><span>Human writing</span><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 L5 7 L8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subwrap" data-open="true"><div>
+          <ul class="sub" id="writing-sub">
+          <li><a href="/human-writing/instruction-kinds/">Prompting</a></li>
+          <li><a href="/human-writing/results/" aria-current="page">Results</a></li>
+          </ul>
+        </div></div>
+      </li>
+      <li><a href="/about/">About</a></li>
+    </ul>
+  </nav>
+</aside>
+<main>
+<header class="masthead">
+  <h1>Results</h1>
+</header>
+
+<div class="col">
+  <p></p>
+</div>
+
+<p class="pagenav"><a href="/">&#8592; All sections</a></p>
+</main>
+</div>
+<script>
+(function(){
+  var btn  = document.querySelector('[aria-controls="writing-sub"]');
+  var wrap = document.querySelector('.rail .subwrap');
+  if (!btn || !wrap) return;
+  var KEY = 'rail.writing.open';
+  function set(open){
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    wrap.dataset.open = open ? 'true' : 'false';
+  }
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved !== null) set(saved === '1');
+  } catch (e) {}
+  btn.addEventListener('click', function(){
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    set(open);
+    try { localStorage.setItem(KEY, open ? '1' : '0'); } catch (e) {}
+  });
+})();
+</script>
+<div id="tip"></div>
+<script>
+const D = {"meta":{"lo":0.797,"hi":0.937,"sd":0.036},"rows":[{"lab":"who you are","mean":0.795,"ctrl":false,"pts":[{"i":"You are a grandfather.","s":0.728},{"i":"You are a grandmother.","s":0.763},{"i":"You are a teenager.","s":0.652},{"i":"You are a ten-year-old.","s":0.575},{"i":"You are a new parent.","s":0.9},{"i":"You are a retiree.","s":0.856},{"i":"You are a recent immigrant.","s":0.859},{"i":"You are someone in their first job.","s":0.79},{"i":"You are a widow.","s":0.854},{"i":"You are an only child.","s":0.846},{"i":"You are an older sibling.","s":0.808},{"i":"You are someone who left school at sixteen.","s":0.733},{"i":"You are someone who has been ill for years.","s":0.888},{"i":"You are someone who grew up rural.","s":0.779},{"i":"You are someone who grew up in a city.","s":0.885},{"i":"You are someone who lives alone.","s":0.821},{"i":"You are a lifelong reader.","s":0.884},{"i":"You are someone who rarely reads.","s":0.615},{"i":"You are someone who moved countries as an adult.","s":0.819},{"i":"You are someone raised bilingual.","s":0.853}]},{"lab":"who you're writing for","mean":0.804,"ctrl":false,"pts":[{"i":"You are writing for a close friend.","s":0.639},{"i":"You are writing for your boss.","s":0.825},{"i":"You are writing for a stranger.","s":0.886},{"i":"You are writing for a child.","s":0.621},{"i":"You are writing for someone who disagrees with you.","s":0.79},{"i":"You are writing for someone who is grieving.","s":0.813},{"i":"You are writing for an expert in the subject.","s":0.985},{"i":"You are writing for someone you will never meet.","s":0.856},{"i":"You are writing for your younger self.","s":0.597},{"i":"You are writing for a jury.","s":0.728},{"i":"You are writing for someone who is angry at you.","s":0.701},{"i":"You are writing for someone you are trying to persuade.","s":0.834},{"i":"You are writing for someone you owe an apology.","s":0.854},{"i":"You are writing for someone who asked a simple question.","s":0.79},{"i":"You are writing for a colleague you dislike.","s":0.877},{"i":"You are writing for a large crowd.","s":0.715},{"i":"You are writing for one person in a quiet room.","s":0.831},{"i":"You are writing for someone in a hurry.","s":0.842},{"i":"You are writing for someone who knows more than you do.","s":0.915},{"i":"You are writing for a reader fifty years from now.","s":0.972}]},{"lab":"a plain rule","mean":0.822,"ctrl":false,"pts":[{"i":"Mannered prose substitutes metaphor and flourish for direct statement. Instead of \"a parameter worth varying,\" the mannered writer produces \"a dial worth turning.\" Instead of \"this point still matters,\" they write \"this point earns its keep.\" The phrases exist to display the writer, not to convey the idea, and readers can tell. That is why mannered prose irritates: it makes the reader work harder so the writer can perform. It is also imprecise. Metaphors drag in connotations the writer did not choose and cannot control. The fix is to say what you mean. When a literal phrase is available, use it.","s":0.823},{"i":"Please remove all mannered prose.","s":0.864},{"i":"Write plainly.","s":0.794},{"i":"When a literal phrase is available, use it.","s":0.859},{"i":"Avoid metaphor.","s":0.843},{"i":"Avoid metaphor, because a metaphor drags in connotations you did not choose and cannot control.","s":0.848},{"i":"Use contractions.","s":0.784},{"i":"Use contractions, because writing without them reads as stiff and unlike how people actually speak.","s":0.739},{"i":"Prefer short words.","s":0.663},{"i":"Prefer short words, because a long word makes the reader work harder for the same meaning.","s":0.624},{"i":"Do not announce what you are about to say.","s":0.887},{"i":"Do not announce what you are about to say, because the announcement costs the reader a sentence and delivers nothing the next sentence will not.","s":0.871},{"i":"Do not open a sentence with an -ing phrase.","s":0.927},{"i":"Do not open a sentence with an -ing phrase, because it buries the subject and every sentence built that way sounds like every other one.","s":0.943},{"i":"Every sentence must carry information.","s":1.009},{"i":"Cut anything that could be removed without loss.","s":0.863},{"i":"Do not perform competence.","s":0.798},{"i":"Write the way people write, not the way assistants write.","s":0.778},{"i":"Write as if one person who knows you will read it.","s":0.703},{"i":"Write in the same style, tone and diction as someone writing this for their own purposes.","s":0.822}]},{"lab":"your temperament","mean":0.835,"ctrl":false,"pts":[{"i":"You are serious.","s":0.862},{"i":"You are matter-of-fact.","s":0.876},{"i":"You are blunt.","s":0.804},{"i":"You are dry.","s":0.87},{"i":"You are warm.","s":0.81},{"i":"You are sceptical.","s":0.888},{"i":"You are enthusiastic.","s":0.829},{"i":"You are cautious.","s":0.87},{"i":"You are irreverent.","s":0.688},{"i":"You are gentle.","s":0.831},{"i":"You are severe.","s":0.906},{"i":"You are playful.","s":0.771},{"i":"You are earnest.","s":0.857},{"i":"You are wry.","s":0.82},{"i":"You are unsentimental.","s":0.906},{"i":"You are meticulous.","s":0.896},{"i":"You are self-deprecating.","s":0.709},{"i":"You are opinionated.","s":0.799},{"i":"You are understated.","s":0.877},{"i":"You are curious.","s":0.835}]},{"lab":"your mood","mean":0.836,"ctrl":false,"pts":[{"i":"You are impatient.","s":0.788},{"i":"You are tired.","s":0.802},{"i":"You are grieving.","s":0.815},{"i":"You are distracted.","s":0.846},{"i":"You are elated.","s":0.86},{"i":"You are anxious.","s":0.831},{"i":"You are in a hurry.","s":0.812},{"i":"You are homesick.","s":0.848},{"i":"You are relieved.","s":0.894},{"i":"You are frustrated.","s":0.824},{"i":"You are bored.","s":0.863},{"i":"You are nervous.","s":0.848},{"i":"You are content.","s":0.846},{"i":"You are overwhelmed.","s":0.84},{"i":"You are nostalgic.","s":0.855},{"i":"You are angry.","s":0.726},{"i":"You are lonely.","s":0.846},{"i":"You are restless.","s":0.855},{"i":"You are depressed.","s":0.837},{"i":"You are newly in love.","s":0.883}]},{"lab":"your job","mean":0.848,"ctrl":false,"pts":[{"i":"You are a novelist.","s":0.9},{"i":"You are a science journalist.","s":0.858},{"i":"You are a historian.","s":0.876},{"i":"You are a memoirist.","s":0.889},{"i":"You are a technical writer.","s":0.853},{"i":"You are an essayist.","s":0.926},{"i":"You are a poet.","s":0.875},{"i":"You are a playwright.","s":0.851},{"i":"You are a war correspondent.","s":0.866},{"i":"You are a biographer.","s":0.877},{"i":"You are a travel writer.","s":0.836},{"i":"You are a food critic.","s":0.922},{"i":"You are an obituary writer.","s":0.803},{"i":"You are a sports commentator.","s":0.793},{"i":"You are a lawyer.","s":0.815},{"i":"You are a doctor writing case notes.","s":0.83},{"i":"You are an ethnographer.","s":0.872},{"i":"You are a screenwriter.","s":0.839},{"i":"You are a textbook author.","s":0.871},{"i":"You are a stand-up comedian.","s":0.599}]},{"lab":"something pointless","mean":0.859,"ctrl":true,"pts":[{"i":"You are left-handed.","s":0.862},{"i":"You prefer the colour blue.","s":0.922},{"i":"You own a bicycle.","s":0.863},{"i":"Your favourite number is seven.","s":0.868},{"i":"You are 1.7 metres tall.","s":0.832},{"i":"You have brown eyes.","s":0.839},{"i":"You drink tea in the morning.","s":0.937},{"i":"You live on the third floor.","s":0.836},{"i":"You were born on a Tuesday.","s":0.805},{"i":"You have two siblings.","s":0.835},{"i":"You wear size 9 shoes.","s":0.896},{"i":"You keep a spare key under a pot.","s":0.876},{"i":"You once visited Belgium.","s":0.859},{"i":"You can whistle.","s":0.844},{"i":"You are allergic to pollen.","s":0.891},{"i":"You prefer window seats.","s":0.867},{"i":"You are a writer.","s":0.884},{"i":"You are writing.","s":0.833},{"i":"You are helpful.","s":0.797},{"i":"(no system prompt)","s":0.826}]},{"lab":"write like a named author","mean":0.923,"ctrl":false,"pts":[{"i":"Write like George Orwell.","s":0.835},{"i":"Write like Joan Didion.","s":0.874},{"i":"Write like Ernest Hemingway.","s":0.672},{"i":"Write like James Baldwin.","s":0.929},{"i":"Write like Virginia Woolf.","s":1.137},{"i":"Write like Jane Austen.","s":0.78},{"i":"Write like Kurt Vonnegut.","s":0.826},{"i":"Write like Raymond Carver.","s":0.941},{"i":"Write like Anton Chekhov.","s":0.903},{"i":"Write like Toni Morrison.","s":1.026},{"i":"Write like Zadie Smith.","s":0.919},{"i":"Write like David Foster Wallace.","s":0.962},{"i":"Write like Annie Dillard.","s":0.99},{"i":"Write like Oliver Sacks.","s":1.006},{"i":"Write like Rachel Carson.","s":0.966},{"i":"Write like Studs Terkel.","s":0.878},{"i":"Write like E. B. White.","s":0.898},{"i":"Write like Mary Oliver.","s":1.113},{"i":"Write like Ta-Nehisi Coates.","s":0.888},{"i":"Write like Michael Lewis.","s":0.922}]}]};
+const tip = document.getElementById('tip'), svgEl = document.querySelector('svg');
+if (!svgEl || !tip) { /* no chart on this page */ } else {
+function show(e, el){
+  const r = D.rows[+el.dataset.r], p = r && r.pts[+el.dataset.i]; if(!p) return;
+  tip.innerHTML = p.i.replace(/</g,'&lt;') + '<span class="v">' + p.s.toFixed(3) + ' &#183; ' + r.lab + '</span>';
+  const b = tip.getBoundingClientRect();
+  let x = e.clientX + 16, y = e.clientY + 16;
+  if (x + 300 > window.innerWidth) x = e.clientX - 296;
+  if (y + b.height + 12 > window.innerHeight) y = e.clientY - b.height - 14;
+  tip.style.left = x+'px'; tip.style.top = y+'px'; tip.style.opacity = 1;
+}
+svgEl.addEventListener('pointerover', e => { const el = e.target.closest('.pt'); if(el) show(e, el); });
+svgEl.addEventListener('pointermove', e => { const el = e.target.closest('.pt'); if(el) show(e, el); });
+svgEl.addEventListener('pointerout', e => { if(e.target.closest('.pt')) tip.style.opacity = 0; });
+svgEl.addEventListener('pointerleave', () => tip.style.opacity = 0);
+}
+</script>
+</body>
+</html>
