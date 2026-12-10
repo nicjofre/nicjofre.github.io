@@ -122,35 +122,24 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
 def rail(url):
     """Left rail.
 
-    Inside the writing area the label *is* the disclosure control, so clicking
-    "Human writing" folds the list away (you are already there; the name at the
-    top of the rail goes back to the landing page). From elsewhere it stays a
-    plain link, with a caret beside it so the sections can be opened without
-    leaving the page.
+    "Human writing" is a disclosure everywhere: clicking it expands the section
+    list, clicking it again shrinks it back in. It never navigates, so the way
+    back to the landing page is the name at the top of the rail. The open/closed
+    choice is remembered per visitor.
     """
-    inside = url == "/" or url.startswith("/human-writing/")
+    on_landing = url == "/"
     caret = ('<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false">'
              '<path d="M2 3.5 L5 7 L8 3.5" fill="none" stroke="currentColor" '
              'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    exp = "true" if inside else "false"
-
-    if inside:
-        cur = ' aria-current="page"' if url == "/" else ""
-        row = (f'        <button class="rowbtn{" here" if url == "/" else ""}" type="button" '
-               f'aria-expanded="{exp}" aria-controls="writing-sub"{cur}>'
-               f'<span>Human writing</span>{caret}</button>')
-    else:
-        row = ('        <span class="row"><a href="/">Human writing</a>'
-               f'<button class="tog" type="button" aria-expanded="{exp}" '
-               f'aria-controls="writing-sub" aria-label="Show the sections">{caret}</button></span>')
-
     out = ['<aside class="rail">',
            f'  <p class="mark"><a href="/">{SITE}</a></p>',
            '  <nav aria-label="Sections">',
            '    <ul>',
            '      <li>',
-           row,
-           f'        <div class="subwrap" data-open="{str(inside).lower()}"><div>',
+           f'        <button class="rowbtn{" here" if on_landing else ""}" type="button" '
+           f'aria-expanded="true" aria-controls="writing-sub">'
+           f'<span>Human writing</span>{caret}</button>',
+           '        <div class="subwrap" data-open="true"><div>',
            '          <ul class="sub" id="writing-sub">']
     for href, label, frag, written in WRITING:
         if written:
