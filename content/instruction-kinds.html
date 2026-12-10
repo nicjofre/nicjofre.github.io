@@ -12,6 +12,26 @@
     
   </figure><p>My first mission is to determine which kinds of prompts are most effective at moving writing toward a human voice. In order to do this, I hypothesized 6 different instruction styles, and ran a 7th control condition alongside them where I gave the model random instructions (e.g. TO DO) . Basically, the instructions are intended to test the kinds of things that would move a human - for instance, if the model is told it's in a hurry, does that change things? I was bullish "states" as a mover but (spoiler alert) it flopped.</p>
 
+  <div class="turns">
+    <div class="turn">
+      <div class="who">System</div>
+      <div class="said">You are a novelist.</div>
+    </div>
+    <div class="turn">
+      <div class="who">Chat</div>
+      <div class="said">Write about 500 words of psychology paper on this topic: impostor phenomenon
+      in high-achieving individuals and workplace contexts. Write only the piece itself.</div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="exnote">The whole exchange. The system line is the thing under test, swapped 160 times;
+    the chat line is the writing request, built from the label on one human document and identical for
+    every instruction that wrote that topic. There is no conversation history &#8212; each passage is a
+    single fresh exchange.</p>
+  </div>
+
+
   <div class="tblwrap">
     <table class="tbl">
       <thead><tr><th>Category</th><th>Hypothesis</th></tr></thead>
@@ -27,6 +47,40 @@
       </tbody>
     </table>
   </div>
+
+  <dl class="exlist">
+    <dt class="first">Occupation</dt>
+    <dd class="first">You are a novelist. &#183; You are a science journalist. &#183; You are a historian.</dd>
+    <dt>Identity</dt>
+    <dd>You are a grandfather. &#183; You are a teenager. &#183; You are a grandmother.</dd>
+    <dt>Disposition</dt>
+    <dd>You are serious. &#183; You are matter-of-fact. &#183; You are blunt.</dd>
+    <dt>State</dt>
+    <dd>You are impatient. &#183; You are tired. &#183; You are grieving.</dd>
+    <dt>Writer</dt>
+    <dd>Write like George Orwell. &#183; Write like Joan Didion. &#183; Write like Ernest Hemingway.</dd>
+    <dt>Reader</dt>
+    <dd>You are writing for a close friend. &#183; You are writing for your boss. &#183; You are writing for a stranger.</dd>
+    <dt>Instruction</dt>
+    <dd>Write plainly. &#183; Please remove all mannered prose. &#183; When a literal phrase is available, use it.</dd>
+    <dt>Control</dt>
+    <dd>You are left-handed. &#183; You own a bicycle. &#183; You prefer the colour blue.</dd>
+  </dl>
+
+  <div class="col">
+    <p class="exnote">The instruction row is the odd one out. Six of the categories are a single short
+    sentence; that one holds rules of varying length, including Anthropic&#8217;s own block in full
+    &#8212; 602 characters against the eighteen of &#8220;You are a novelist.&#8221;</p>
+  </div>
+
+  <blockquote class="instr">Mannered prose substitutes metaphor and flourish for direct statement.
+  Instead of &#8220;a parameter worth varying,&#8221; the mannered writer produces &#8220;a dial worth
+  turning.&#8221; Instead of &#8220;this point still matters,&#8221; they write &#8220;this point earns
+  its keep.&#8221; The phrases exist to display the writer, not to convey the idea, and readers can
+  tell. That is why mannered prose irritates: it makes the reader work harder so the writer can
+  perform. It is also imprecise. Metaphors drag in connotations the writer did not choose and cannot
+  control. The fix is to say what you mean. When a literal phrase is available, use it.</blockquote>
+
   <p></p>
 </div>
 </section>

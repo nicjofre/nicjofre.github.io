@@ -85,6 +85,23 @@ h2{font-size:26px;font-weight:600;line-height:1.26;letter-spacing:-.02em;margin:
 
 figure{margin:56px 0;max-width:860px}
 .tblwrap{margin:44px 0;max-width:860px;overflow-x:auto}
+.turns{margin:36px 0;max-width:700px;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.turns .turn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0;border-top:1px solid var(--rule)}
+.turns .turn:first-child{border-top:0}
+.turns .who{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink3);padding:15px 0 15px 18px}
+.turns .said{padding:14px 18px 14px 0;font-size:14.5px;line-height:1.6}
+.turns .said em{font-style:normal;color:var(--ink3)}
+dl.exlist{margin:40px 0;max-width:700px;display:grid;grid-template-columns:150px minmax(0,1fr);
+  gap:0;align-items:baseline}
+dl.exlist dt{font-weight:600;font-size:15px;padding:12px 24px 12px 0;
+  border-top:1px solid var(--rule)}
+dl.exlist dd{margin:0;padding:12px 0;font-size:14px;line-height:1.75;color:var(--ink2);
+  border-top:1px solid var(--rule);font-family:var(--mono)}
+dl.exlist dt.first,dl.exlist dd.first{border-top:0}
+blockquote.instr{margin:32px 0;max-width:640px;padding-left:20px;
+  border-left:2px solid var(--rule);font-size:15px;line-height:1.6;color:var(--ink2)}
+p.exnote{font-size:14px;color:var(--ink3);max-width:58ch;margin:28px 0 0}
 table.tbl{border-collapse:collapse;width:100%;max-width:700px;font-size:15px;line-height:1.55}
 table.tbl th,table.tbl td{text-align:left;vertical-align:top;padding:13px 0;
   border-bottom:1px solid var(--rule)}
