@@ -30,9 +30,8 @@ strong{font-weight:600}
 .shell{display:grid;grid-template-columns:184px minmax(0,1fr);gap:64px;
   max-width:1140px;margin:0 auto;padding-inline:28px;padding-block:52px 180px}
 .rail{position:sticky;top:52px;align-self:start}
-.rail .mark{font-size:15px;font-weight:600;letter-spacing:-.005em;margin:0 0 2px}
+.rail .mark{font-size:15px;font-weight:600;letter-spacing:-.005em;margin:0 0 30px}
 .rail .mark a{color:var(--ink);text-decoration:none}
-.rail .role{font-size:13.5px;color:var(--ink3);margin:0 0 34px;line-height:1.4}
 .rail ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rail a{color:var(--ink2);text-decoration:none;font-size:15px;
   border-bottom:1px solid transparent}
@@ -77,7 +76,6 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3)}
   body{font-size:16.5px}
   .shell{grid-template-columns:minmax(0,1fr);gap:0;padding-block:36px 104px;padding-inline:20px}
   .rail{position:static;margin-bottom:64px}
-  .rail .role{margin-bottom:18px}
   .rail ul{grid-auto-flow:column;justify-content:start;gap:22px}
   .masthead{margin-bottom:72px} nav.toc{margin-bottom:80px} section{margin-bottom:96px}
 }
@@ -87,7 +85,6 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3)}
 <div class="shell">
 <aside class="rail">
   <p class="mark"><a href="/">Nicolas Jofre</a></p>
-  <p class="role">Writing and model internals</p>
   <nav aria-label="Sections">
     <ul>
       <li><a href="/">Human writing</a></li>
