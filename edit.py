@@ -101,7 +101,7 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
     return 'paragraph';
   }
   function mark(){
-    main.querySelectorAll('h1,h2,p,figcaption').forEach(function(el){
+    main.querySelectorAll('h1,h2,h3,p,figcaption,blockquote').forEach(function(el){
       if(el.closest('.pagenav')||el.closest('#edbar')) return;
       if(el.hasAttribute('data-ed')) return;
       el.setAttribute('data-ed', label(el));
@@ -170,7 +170,27 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
     if(dirty){ e.preventDefault(); e.returnValue=''; }
   });
   document.addEventListener('keydown', function(e){
-    if((e.metaKey||e.ctrlKey) && e.key==='s'){ e.preventDefault(); if(dirty) doSave(); }
+    if((e.metaKey||e.ctrlKey) && e.key==='s'){ e.preventDefault(); if(dirty) doSave(); return; }
+    if(e.key!=='Enter' || e.shiftKey) return;           // shift+enter = line break, fine
+    var block=e.target.closest && e.target.closest('[data-ed]');
+    if(!block) return;
+    // contenteditable would nest a <div> inside the <p>, which is invalid html.
+    // Split the block instead, so every line stays its own paragraph.
+    e.preventDefault();
+    var sel=window.getSelection(); if(!sel.rangeCount) return;
+    var r=sel.getRangeAt(0);
+    var tail=r.cloneRange();
+    tail.selectNodeContents(block);
+    tail.setStart(r.endContainer, r.endOffset);
+    var moved=tail.extractContents();
+    var p=document.createElement('p');
+    p.appendChild(moved);
+    if(!p.textContent.trim() && !p.querySelector('img')) p.innerHTML='';
+    block.parentNode.insertBefore(p, block.nextSibling);
+    mark();
+    var nr=document.createRange(); nr.setStart(p,0); nr.collapse(true);
+    sel.removeAllRanges(); sel.addRange(nr); p.focus();
+    place(p); setDirty(true);
   });
 
   function doSave(){

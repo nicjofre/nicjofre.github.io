@@ -90,6 +90,7 @@ h2{font-size:26px;font-weight:600;line-height:1.26;letter-spacing:-.02em;margin:
   max-width:26ch;text-wrap:balance}
 
 figure{margin:56px 0;max-width:860px}
+figure img.shot{border:1px solid var(--rule);border-radius:3px;display:block}
 figcaption{font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:24px;max-width:58ch}
 svg{display:block;width:100%;height:auto}
 
