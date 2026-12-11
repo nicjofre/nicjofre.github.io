@@ -49,6 +49,10 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
   width:25px;height:25px;cursor:pointer;color:#555;font:13px/1 -apple-system,Helvetica,Arial,sans-serif;
   padding:0;display:grid;place-items:center}
 #edtools button:hover{border-color:#1A1A1A;color:#1A1A1A}
+#eddrag{cursor:grab;font-size:11px}
+#eddrag:active{cursor:grabbing}
+#edline{position:absolute;z-index:97;height:2px;background:#1A1A1A;display:none;pointer-events:none}
+.ed-dragging{opacity:.4}
 
 #edbar{position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;gap:16px;align-items:center;
   padding:13px 20px;background:#1A1A1A;color:#fff;
@@ -66,7 +70,9 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
 #edbar button[disabled]{opacity:.4;cursor:default}
 </style>
 
+<div id="edline"></div>
 <div id="edtools">
+  <button type="button" id="eddrag" title="Drag to move this block" draggable="true">&#9776;</button>
   <button type="button" id="edadd" title="Add a paragraph below">+</button>
   <button type="button" id="eddel" title="Delete this block">&#215;</button>
 </div>
@@ -206,6 +212,61 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
     var el=nearest(e.target); if(el) place(el);
   });
   document.addEventListener('scroll', function(){ if(hot) place(hot); }, {passive:true});
+
+  // --- drag a block to a new position ---------------------------------
+  var line = document.getElementById('edline');
+  var grip = document.getElementById('eddrag');
+  var dragging = null, dropAt = null;
+
+  function blocks(){
+    return [].slice.call(main.querySelectorAll('[data-ed],[data-locked]'))
+      .filter(function(el){
+        var p = el.parentElement;
+        return p && (p.classList.contains('col') || p.classList.contains('panel')
+                     || p.tagName === 'SECTION' || p.tagName === 'MAIN');
+      });
+  }
+  grip.addEventListener('dragstart', function(e){
+    dragging = hot && (hot.closest('figure, .tblwrap, [data-locked]') || hot);
+    if(!dragging){ e.preventDefault(); return; }
+    dragging.classList.add('ed-dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', '');
+    tools.style.display = 'none';
+  });
+  grip.addEventListener('dragend', function(){
+    if(dragging) dragging.classList.remove('ed-dragging');
+    dragging = null; dropAt = null; line.style.display = 'none';
+  });
+  document.addEventListener('dragover', function(e){
+    if(!dragging) return;
+    e.preventDefault();
+    var best = null, bestD = Infinity, after = false;
+    blocks().forEach(function(el){
+      if(el === dragging) return;
+      var r = el.getBoundingClientRect();
+      [[r.top, false], [r.bottom, true]].forEach(function(pair){
+        var d = Math.abs(e.clientY - pair[0]);
+        if(d < bestD){ bestD = d; best = el; after = pair[1]; }
+      });
+    });
+    if(!best){ line.style.display = 'none'; dropAt = null; return; }
+    dropAt = [best, after];
+    var r = best.getBoundingClientRect();
+    line.style.display = 'block';
+    line.style.top = (window.scrollY + (after ? r.bottom : r.top) - 1) + 'px';
+    line.style.left = (window.scrollX + r.left) + 'px';
+    line.style.width = r.width + 'px';
+  });
+  document.addEventListener('drop', function(e){
+    if(!dragging || !dropAt) return;
+    e.preventDefault();
+    var target = dropAt[0], after = dropAt[1];
+    target.parentNode.insertBefore(dragging, after ? target.nextSibling : target);
+    dragging.classList.remove('ed-dragging');
+    mark(); setDirty(true); saveDraft();
+    line.style.display = 'none'; dragging = null; dropAt = null;
+  });
 
   document.getElementById('edadd').addEventListener('click', function(){
     if(!hot) return;
