@@ -73,18 +73,16 @@
         <tr class="grp g-bad"><td colspan="5"><span class="dot"></span>Moved away from the human · 1</td></tr>
         <tr class="g-bad"><td class="hb">descriptive detail</td><td class="n">0.32</td><td class="n">0.48</td><td class="n mv">−0.16</td><td class="n pc">−50%</td></tr>
         <tr class="grp g-unk"><td colspan="5"><span class="dot"></span>Too close to call · 1</td></tr>
-        <tr class="g-unk"><td class="hb">sentence-length spread</td><td class="n">−0.55</td><td class="n">−0.63</td><td class="n mv">−0.08</td><td class="n pc">−15%</td></tr>
+        <tr class="g-unk"><td class="hb">sentence-length spread <sup>§</sup></td><td class="n">−0.55</td><td class="n">−0.63</td><td class="n mv">−0.08</td><td class="n pc">−15%</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="tblnote">A negative figure means the model does less of it than the human, a positive one more; either way the distance from zero is the gap. The last two columns are how much of that gap closed — a plus sign is always a move toward the human, and a minus sign means the gap grew instead.</p>
-  <p class="tblnote"><sup>‡</sup> The conversion, with word length as the example: the model’s words average 5.71 characters against its human’s 4.93, a gap of 0.78. That gap is bigger on some topics than others, varying by about 0.36, so it is reported as 0.78 divided by 0.36, which is 2.16. Every measure is converted the same way, which is what lets dashes and word length sit in one column.</p>
-  <p class="tblnote"><sup>†</sup> This row is counted differently. The usual number divides the gap by how much the gap varies — and here both shrank together, so the division came out flat even though the model plainly used fewer of these words. So I counted the words instead: 28,631 per million under the pointless prompts, 24,034 under the ones that worked, against the human’s 7,719. That is 22% of the gap.</p>
+  
+  
+  <p class="tblnote"><sup>†</sup> This row has to be counted differently. All the other measures divide the gap by how much the gap varies (Cohen's d). Here both those numbers shrank together, so the division came out flat even though the model plainly used fewer of these words. So I counted the words instead: 28,631 per million under the pointless prompts, 24,034 under the ones that worked, against the human’s 7,719. That is 22% of the gap.</p>
+  <p class="tblnote"><sup>§</sup> Too small to be sure. Two pointless prompts already differ from each other by 0.05 on this measure, and the good prompts differ from them by 0.08 — a bit more, but not enough more to call it a real change.</p>
 
-  <div class="col">
-    <p>So the simplification dial reaches one family of habits completely and leaves the rest where it found them. And none of the 160 instructions ever names a dash, a person on the page, or a word on the over-used list — which is the next thing to test.</p>
   </div>
-    </div>
   <div class="panel" id="panel-intensity" role="tabpanel" aria-labelledby="tab-intensity" hidden="">
       </div>
     <div class="panel" id="panel-stacking" role="tabpanel" aria-labelledby="tab-stacking" hidden="">
