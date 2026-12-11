@@ -120,6 +120,8 @@ table.tbl.pairtbl td.n{text-align:right;font-family:var(--mono);font-size:12px;
 table.tbl.pairtbl .gap{border-bottom:0}
 table.tbl.pairtbl th.gap{border-bottom:0}
 @media (max-width:700px){table.tbl.pairtbl{font-size:12.5px}}
+h3.finding{font-size:17px;font-weight:600;letter-spacing:-.012em;
+  margin:46px 0 18px;max-width:30ch}
 p.tblnote{font-size:13px;line-height:1.6;color:var(--ink3);max-width:640px;
   margin:-26px 0 44px}
 p.tblnote sup{font-size:11px}
@@ -268,7 +270,19 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
   <div class="col">
     </div>
 
-  <div class="tblwrap">
+    <div class="col">
+    <h3 class="finding">Some measures escape the prompt</h3>
+    <p>The numbers so far all aggregate into a single score. The next step is to see which measures the
+    prompts actually reach, and which they leave alone.</p>
+    <p>The table below compares where each measure lands under the pointless prompts against where it
+    lands under the 32 that worked. The last two columns show how far it moved and what share of the
+    gap that closed.</p>
+    <p>I group them into four. Ten move toward the human. Three do not move at all &#8212; the difference
+    between a good prompt and a pointless one is smaller than the difference between two pointless
+    ones. One moves further away. And one is too close to call.</p>
+  </div>
+
+<div class="tblwrap">
     <table class="tbl habits">
       <colgroup><col style="width:40%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:15%"></colgroup>
       <thead><tr><th>Habit</th><th class="n">Pointless prompts</th><th class="n">The 32 that worked</th><th class="n">Gap closed by</th><th class="n">Share of the gap closed</th></tr></thead>
