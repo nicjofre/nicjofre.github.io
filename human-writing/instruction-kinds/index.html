@@ -105,14 +105,16 @@ figure{margin:56px 0;max-width:860px}
   .tablist button{font-size:13.5px;padding:8px 11px 7px}
 }
 .tblwrap{margin:22px 0 44px;max-width:860px;overflow-x:auto}
-h3.tbltitle{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:40px 0 0}
-table.tbl.rank{max-width:760px;font-size:14.5px}
-table.tbl.rank th:first-child,table.tbl.rank td.rk{width:30px;padding-right:14px;
-  font-family:var(--mono);font-size:12px;color:var(--ink3);font-weight:400;text-align:right}
-table.tbl.rank td:nth-child(2){width:auto;white-space:normal;font-weight:400;padding-right:22px}
-table.tbl.rank td.cat{width:170px;color:var(--ink3);font-size:13px;white-space:nowrap;padding-right:18px}
-table.tbl.rank td.n{width:62px;text-align:right;font-family:var(--mono);font-size:13px;
-  font-variant-numeric:tabular-nums;padding-right:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:44px;max-width:860px;margin:34px 0 10px}
+h3.tbltitle{font-size:13.5px;font-weight:600;letter-spacing:-.005em;margin:0 0 6px}
+table.tbl.rank{width:100%;font-size:13.5px;line-height:1.4}
+table.tbl.rank td{padding:8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.tbl.rank td.rk{width:22px;padding-right:10px;font-family:var(--mono);font-size:11px;
+  color:var(--ink3);text-align:right;font-weight:400}
+table.tbl.rank td:nth-child(2){font-weight:400;padding-right:12px}
+table.tbl.rank td.n{width:48px;text-align:right;font-family:var(--mono);font-size:12px;
+  font-variant-numeric:tabular-nums;color:var(--ink2)}
+@media (max-width:760px){.pair{grid-template-columns:1fr;gap:30px}}
 .turns{margin:36px 0;max-width:700px;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .turns .turn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0;border-top:1px solid var(--rule)}
 .turns .turn:first-child{border-top:0}

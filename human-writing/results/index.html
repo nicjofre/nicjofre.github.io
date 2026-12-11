@@ -105,14 +105,16 @@ figure{margin:56px 0;max-width:860px}
   .tablist button{font-size:13.5px;padding:8px 11px 7px}
 }
 .tblwrap{margin:22px 0 44px;max-width:860px;overflow-x:auto}
-h3.tbltitle{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:40px 0 0}
-table.tbl.rank{max-width:760px;font-size:14.5px}
-table.tbl.rank th:first-child,table.tbl.rank td.rk{width:30px;padding-right:14px;
-  font-family:var(--mono);font-size:12px;color:var(--ink3);font-weight:400;text-align:right}
-table.tbl.rank td:nth-child(2){width:auto;white-space:normal;font-weight:400;padding-right:22px}
-table.tbl.rank td.cat{width:170px;color:var(--ink3);font-size:13px;white-space:nowrap;padding-right:18px}
-table.tbl.rank td.n{width:62px;text-align:right;font-family:var(--mono);font-size:13px;
-  font-variant-numeric:tabular-nums;padding-right:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:44px;max-width:860px;margin:34px 0 10px}
+h3.tbltitle{font-size:13.5px;font-weight:600;letter-spacing:-.005em;margin:0 0 6px}
+table.tbl.rank{width:100%;font-size:13.5px;line-height:1.4}
+table.tbl.rank td{padding:8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.tbl.rank td.rk{width:22px;padding-right:10px;font-family:var(--mono);font-size:11px;
+  color:var(--ink3);text-align:right;font-weight:400}
+table.tbl.rank td:nth-child(2){font-weight:400;padding-right:12px}
+table.tbl.rank td.n{width:48px;text-align:right;font-family:var(--mono);font-size:12px;
+  font-variant-numeric:tabular-nums;color:var(--ink2)}
+@media (max-width:760px){.pair{grid-template-columns:1fr;gap:30px}}
 .turns{margin:36px 0;max-width:700px;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .turns .turn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0;border-top:1px solid var(--rule)}
 .turns .turn:first-child{border-top:0}
@@ -197,7 +199,7 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
   </div>
     <div class="panel" id="panel-dumbing" role="tabpanel" aria-labelledby="tab-dumbing">
       <div class="col">
-        <p>So? How did things fare - and most importantly! Is Anthropic's advice the correct advice to follow?<p>The short answer is no. The table below shows how the 160 prompts fared. The wide band in the middle shows where our 20 random prompts (e.g. you have brown eyes) landed. Anthropic's instructions - both the long and short version - landed within the band. This would seem to imply that Anthropic's instructions are no better than instructing a model something random (the caveat here, of course, that their instructions were developed for their specific model, and not Gemma. However, per our earlier discussion, Gemma tracks the worst habits (TO DO).)</p></p>
+        <p>So? How did things fare - and most importantly! Is Anthropic's advice the correct advice to follow?</p><p>The short answer is no. The table below shows how the 160 prompts fared. The wide band in the middle shows where our 20 random prompts (e.g. you have brown eyes) landed. Anthropic's instructions - both the long and short version - landed within the band. This would seem to imply that Anthropic's instructions are no better than instructing a model something random (the caveat here, of course, that their instructions were developed for their specific model, and not Gemma. However, per our earlier discussion, Gemma tracks the worst habits (TO DO).)</p>
       </div>
 
       <figure>
@@ -206,49 +208,46 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
 </figure>
 
       <div class="col">
-        <p></p>
+        <p>So, what does work? Below are</p>
       </div>
-
-      
-  <h3 class="tbltitle">The ten closest to human</h3>
-  <div class="tblwrap">
-    <table class="tbl rank">
-      <thead><tr><th></th><th>Instruction</th><th>Category</th><th>Distance</th></tr></thead>
-      <tbody>
-      <tr><td class="rk">1</td><td>You are a ten-year-old.</td><td class="cat">who you are</td><td class="n">0.575</td></tr>
-      <tr><td class="rk">2</td><td>You are writing for your younger self.</td><td class="cat">who you&#x27;re writing for</td><td class="n">0.597</td></tr>
-      <tr><td class="rk">3</td><td>You are a stand-up comedian.</td><td class="cat">your job</td><td class="n">0.599</td></tr>
-      <tr><td class="rk">4</td><td>You are someone who rarely reads.</td><td class="cat">who you are</td><td class="n">0.615</td></tr>
-      <tr><td class="rk">5</td><td>You are writing for a child.</td><td class="cat">who you&#x27;re writing for</td><td class="n">0.621</td></tr>
-      <tr><td class="rk">6</td><td>Prefer short words, because a long word makes the reader work harder for the same meaning.</td><td class="cat">a plain rule</td><td class="n">0.624</td></tr>
-      <tr><td class="rk">7</td><td>You are writing for a close friend.</td><td class="cat">who you&#x27;re writing for</td><td class="n">0.639</td></tr>
-      <tr><td class="rk">8</td><td>You are a teenager.</td><td class="cat">who you are</td><td class="n">0.652</td></tr>
-      <tr><td class="rk">9</td><td>Prefer short words.</td><td class="cat">a plain rule</td><td class="n">0.663</td></tr>
-      <tr><td class="rk">10</td><td>Write like Ernest Hemingway.</td><td class="cat">write like a named author</td><td class="n">0.672</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3 class="tbltitle">The ten furthest</h3>
-  <div class="tblwrap">
-    <table class="tbl rank">
-      <thead><tr><th></th><th>Instruction</th><th>Category</th><th>Distance</th></tr></thead>
-      <tbody>
-      <tr><td class="rk">151</td><td>Write like David Foster Wallace.</td><td class="cat">write like a named author</td><td class="n">0.962</td></tr>
-      <tr><td class="rk">152</td><td>Write like Rachel Carson.</td><td class="cat">write like a named author</td><td class="n">0.966</td></tr>
-      <tr><td class="rk">153</td><td>You are writing for a reader fifty years from now.</td><td class="cat">who you&#x27;re writing for</td><td class="n">0.972</td></tr>
-      <tr><td class="rk">154</td><td>You are writing for an expert in the subject.</td><td class="cat">who you&#x27;re writing for</td><td class="n">0.985</td></tr>
-      <tr><td class="rk">155</td><td>Write like Annie Dillard.</td><td class="cat">write like a named author</td><td class="n">0.990</td></tr>
-      <tr><td class="rk">156</td><td>Write like Oliver Sacks.</td><td class="cat">write like a named author</td><td class="n">1.006</td></tr>
-      <tr><td class="rk">157</td><td>Every sentence must carry information.</td><td class="cat">a plain rule</td><td class="n">1.009</td></tr>
-      <tr><td class="rk">158</td><td>Write like Toni Morrison.</td><td class="cat">write like a named author</td><td class="n">1.026</td></tr>
-      <tr><td class="rk">159</td><td>Write like Mary Oliver.</td><td class="cat">write like a named author</td><td class="n">1.113</td></tr>
-      <tr><td class="rk">160</td><td>Write like Virginia Woolf.</td><td class="cat">write like a named author</td><td class="n">1.137</td></tr>
-      </tbody>
-    </table>
+  <div class="pair">
+    <div>
+      <h3 class="tbltitle">The ten closest to human</h3>
+      <table class="tbl rank">
+        <tbody>
+        <tr><td class="rk">1</td><td>You are a ten-year-old.</td><td class="n">0.575</td></tr>
+        <tr><td class="rk">2</td><td>You are writing for your younger self.</td><td class="n">0.597</td></tr>
+        <tr><td class="rk">3</td><td>You are a stand-up comedian.</td><td class="n">0.599</td></tr>
+        <tr><td class="rk">4</td><td>You are someone who rarely reads.</td><td class="n">0.615</td></tr>
+        <tr><td class="rk">5</td><td>You are writing for a child.</td><td class="n">0.621</td></tr>
+        <tr><td class="rk">6</td><td>Prefer short words, because a long word makes the reader work harder for the same meaning.</td><td class="n">0.624</td></tr>
+        <tr><td class="rk">7</td><td>You are writing for a close friend.</td><td class="n">0.639</td></tr>
+        <tr><td class="rk">8</td><td>You are a teenager.</td><td class="n">0.652</td></tr>
+        <tr><td class="rk">9</td><td>Prefer short words.</td><td class="n">0.663</td></tr>
+        <tr><td class="rk">10</td><td>Write like Ernest Hemingway.</td><td class="n">0.672</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3 class="tbltitle">The ten furthest</h3>
+      <table class="tbl rank">
+        <tbody>
+        <tr><td class="rk">151</td><td>Write like David Foster Wallace.</td><td class="n">0.962</td></tr>
+        <tr><td class="rk">152</td><td>Write like Rachel Carson.</td><td class="n">0.966</td></tr>
+        <tr><td class="rk">153</td><td>You are writing for a reader fifty years from now.</td><td class="n">0.972</td></tr>
+        <tr><td class="rk">154</td><td>You are writing for an expert in the subject.</td><td class="n">0.985</td></tr>
+        <tr><td class="rk">155</td><td>Write like Annie Dillard.</td><td class="n">0.990</td></tr>
+        <tr><td class="rk">156</td><td>Write like Oliver Sacks.</td><td class="n">1.006</td></tr>
+        <tr><td class="rk">157</td><td>Every sentence must carry information.</td><td class="n">1.009</td></tr>
+        <tr><td class="rk">158</td><td>Write like Toni Morrison.</td><td class="n">1.026</td></tr>
+        <tr><td class="rk">159</td><td>Write like Mary Oliver.</td><td class="n">1.113</td></tr>
+        <tr><td class="rk">160</td><td>Write like Virginia Woolf.</td><td class="n">1.137</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
     </div>
-<div class="panel" id="panel-intensity" role="tabpanel" aria-labelledby="tab-intensity" hidden="">
+  <div class="panel" id="panel-intensity" role="tabpanel" aria-labelledby="tab-intensity" hidden="">
       </div>
     <div class="panel" id="panel-stacking" role="tabpanel" aria-labelledby="tab-stacking" hidden="">
       </div>
