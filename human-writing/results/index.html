@@ -266,17 +266,20 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
       </tbody>
     </table>
   </div>
-          <p class="tblnote">The groups are decided by whether a change is bigger than the variation among the pointless instructions themselves. Dashes shift by 0.17, but two pointless instructions differ by 0.16 on that measure, so the shift cannot be told apart from nothing; the same holds for semicolons and passives. <sup>&#8224;</sup> The over-used vocabulary has no reliable distance figure, because cutting those words also made the passages more alike and the spread shrank with the usage. Its share is measured from the word counts instead: the human uses 7,719 of those words per million, the pointless prompts 28,631 and the 32 that worked 24,034 &#8212; closing 22% of the gap, which is 2.3 times the variation among the pointless prompts.</p>
-  <div class="col">
-    </div>
-
+          
     <div class="col">
     <h3 class="finding">Some measures escape the prompt</h3>
     <p>The numbers so far all aggregate into a single score. The next step is to see which measures the
     prompts actually reach, and which they leave alone.</p>
-    <p>The table below compares where each measure lands under the pointless prompts against where it
-    lands under the 32 that worked. The last two columns show how far it moved and what share of the
-    gap that closed.</p>
+    <p>A word on how I report this, because the numbers are not quantities. Each one is a distance from
+    the human. Take word length: the model&#8217;s words average 5.71 characters against its human&#8217;s
+    4.93, a gap of 0.78 &#8212; but that gap is bigger on some topics than others, varying by about 0.36.
+    So I report it as 0.78 divided by 0.36, which is 2.16. Every measure is converted the same way, and
+    that is what lets dashes and word length sit in one column at all. Zero would mean the model matched
+    its human.</p>
+    <p>The table compares where each measure lands under the pointless prompts against where it lands
+    under the 32 that worked. The last two columns are the difference between those two &#8212; how far the
+    prompt moved it, and what share of the original gap that closed.</p>
     <p>I group them into four. Ten move toward the human. Three do not move at all &#8212; the difference
     between a good prompt and a pointless one is smaller than the difference between two pointless
     ones. One moves further away. And one is too close to call.</p>
@@ -287,29 +290,29 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
       <colgroup><col style="width:40%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:15%"></colgroup>
       <thead><tr><th>Habit</th><th class="n">Pointless prompts</th><th class="n">The 32 that worked</th><th class="n">Gap closed by</th><th class="n">Share of the gap closed</th></tr></thead>
       <tbody>
-        <tr class="grp g-good"><td colspan="5"><span class="dot"></span>Moved toward the human &#183; 10</td></tr>
+        <tr class="grp g-good"><td colspan="5"><span class="dot"></span>Moved toward the human · 10</td></tr>
         <tr class="g-good"><td class="hb">describing words before nouns</td><td class="n">2.24</td><td class="n">1.28</td><td class="n mv">+0.96</td><td class="n pc">+43%</td></tr>
         <tr class="g-good"><td class="hb">average word length</td><td class="n">2.16</td><td class="n">0.72</td><td class="n mv">+1.44</td><td class="n pc">+67%</td></tr>
         <tr class="g-good"><td class="hb">invented phrases</td><td class="n">1.68</td><td class="n">0.90</td><td class="n mv">+0.78</td><td class="n pc">+46%</td></tr>
         <tr class="g-good"><td class="hb">academic vocabulary</td><td class="n">1.34</td><td class="n">0.61</td><td class="n mv">+0.73</td><td class="n pc">+54%</td></tr>
-        <tr class="g-good"><td class="hb">people on the page</td><td class="n">&#8722;1.10</td><td class="n">&#8722;0.92</td><td class="n mv">+0.18</td><td class="n pc">+16%</td></tr>
-        <tr class="g-good"><td class="hb">verbs turned into nouns</td><td class="n">0.69</td><td class="n">&#8722;0.02</td><td class="n mv">+0.67</td><td class="n pc">+97%</td></tr>
+        <tr class="g-good"><td class="hb">people on the page</td><td class="n">−1.10</td><td class="n">−0.92</td><td class="n mv">+0.18</td><td class="n pc">+16%</td></tr>
+        <tr class="g-good"><td class="hb">verbs turned into nouns</td><td class="n">0.69</td><td class="n">−0.02</td><td class="n mv">+0.67</td><td class="n pc">+97%</td></tr>
         <tr class="g-good"><td class="hb">tail -ing clauses</td><td class="n">0.67</td><td class="n">0.51</td><td class="n mv">+0.16</td><td class="n pc">+24%</td></tr>
         <tr class="g-good"><td class="hb">-ing clauses</td><td class="n">0.60</td><td class="n">0.32</td><td class="n mv">+0.28</td><td class="n pc">+47%</td></tr>
         <tr class="g-good"><td class="hb">-ing phrases after nouns</td><td class="n">0.42</td><td class="n">0.20</td><td class="n mv">+0.22</td><td class="n pc">+52%</td></tr>
-        <tr class="g-good"><td class="hb">words on the over-used list <sup>&#8224;</sup></td><td class="n">&#8212;</td><td class="n">&#8212;</td><td class="n mv">&#8212;</td><td class="n pc">+22%</td></tr>
-        <tr class="grp g-flat"><td colspan="5"><span class="dot"></span>Did not move &#183; 3</td></tr>
+        <tr class="g-good"><td class="hb">words on the over-used list <sup>†</sup></td><td class="n">—</td><td class="n">—</td><td class="n mv">—</td><td class="n pc">+22%</td></tr>
+        <tr class="grp g-flat"><td colspan="5"><span class="dot"></span>Did not move · 3</td></tr>
         <tr class="g-flat"><td class="hb">dashes</td><td class="n">1.77</td><td class="n">1.60</td><td class="n mv">+0.17</td><td class="n pc">+10%</td></tr>
-        <tr class="g-flat"><td class="hb">passives with no doer</td><td class="n">&#8722;0.68</td><td class="n">&#8722;0.70</td><td class="n mv">&#8722;0.02</td><td class="n pc">&#8722;3%</td></tr>
-        <tr class="g-flat"><td class="hb">semicolons</td><td class="n">&#8722;0.26</td><td class="n">&#8722;0.26</td><td class="n mv">0.00</td><td class="n pc">0%</td></tr>
-        <tr class="grp g-bad"><td colspan="5"><span class="dot"></span>Moved away from the human &#183; 1</td></tr>
-        <tr class="g-bad"><td class="hb">descriptive detail</td><td class="n">0.32</td><td class="n">0.48</td><td class="n mv">&#8722;0.16</td><td class="n pc">&#8722;50%</td></tr>
-        <tr class="grp g-unk"><td colspan="5"><span class="dot"></span>Too close to call &#183; 1</td></tr>
-        <tr class="g-unk"><td class="hb">sentence-length spread</td><td class="n">&#8722;0.55</td><td class="n">&#8722;0.63</td><td class="n mv">&#8722;0.08</td><td class="n pc">&#8722;15%</td></tr>
+        <tr class="g-flat"><td class="hb">passives with no doer</td><td class="n">−0.68</td><td class="n">−0.70</td><td class="n mv">−0.02</td><td class="n pc">−3%</td></tr>
+        <tr class="g-flat"><td class="hb">semicolons</td><td class="n">−0.26</td><td class="n">−0.26</td><td class="n mv">0.00</td><td class="n pc">0%</td></tr>
+        <tr class="grp g-bad"><td colspan="5"><span class="dot"></span>Moved away from the human · 1</td></tr>
+        <tr class="g-bad"><td class="hb">descriptive detail</td><td class="n">0.32</td><td class="n">0.48</td><td class="n mv">−0.16</td><td class="n pc">−50%</td></tr>
+        <tr class="grp g-unk"><td colspan="5"><span class="dot"></span>Too close to call · 1</td></tr>
+        <tr class="g-unk"><td class="hb">sentence-length spread</td><td class="n">−0.55</td><td class="n">−0.63</td><td class="n mv">−0.08</td><td class="n pc">−15%</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="tblnote">A negative figure means the model does less of it than the human, a positive one more; either way the distance from zero is the gap. The last two columns are how much of that gap closed &#8212; a plus sign is always a move toward the human, and a minus sign means the gap grew instead.</p>
+  <p class="tblnote">A negative figure means the model does less of it than the human, a positive one more; either way the distance from zero is the gap. The last two columns are how much of that gap closed — a plus sign is always a move toward the human, and a minus sign means the gap grew instead.</p>
 
   <div class="col">
     <p>So the simplification dial reaches one family of habits completely and leaves the rest where it found them. And none of the 160 instructions ever names a dash, a person on the page, or a word on the over-used list — which is the next thing to test.</p>
