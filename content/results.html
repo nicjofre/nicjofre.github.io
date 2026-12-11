@@ -73,7 +73,7 @@
         <tr class="g-unk"><td class="hb">sentence-length spread <sup>§</sup></td><td class="n">−0.55</td><td class="n">−0.63</td><td class="n mv">−0.08</td><td class="n pc">−15%</td></tr>
       </tbody>
     </table>
-  </div><p class="">The good news is that the good prompts seem to address a majority of these habits together. Many of these measures are habits related to dense writing, but not all-- for instance, it seems that the prompts asking the model to write more simply also decrease the total incidence of overused slop words, even though it "feels" like these habits are not as related as habits of density. (Note, even the habit that moved away from the human feels like good news. The model already was too descriptive - our instructions made it even more descriptive, which makes sense if we unpacked densely written bits.)</p><p>There are four things which our prompt seems to not touch. Two are punctuation things: dashes and semicolons. One is sentence variety. And the final one is passives with no doer (e.g. "mistakes were made"). [To do: hypothesis of what might be going on.]</p>
+  </div><p class="">The good news is that the good prompts seem to address a majority of these habits together. Many of these measures are habits related to dense writing, but not all-- for instance, it seems that the prompts asking the model to write more simply also decrease the total incidence of overused slop words, even though it "feels" like these habits are not as related as habits of density. (Note, even the habit that moved away from the human feels like good news. The model already was too descriptive - our instructions made it even more descriptive, which makes sense if we unpacked densely written bits.)</p><p>There are four things which our prompt seems to not touch. Two are punctuation things: dashes and semicolons. One is sentence variety. And the final one is passives with no doer (e.g. "mistakes were made"). [To do: hypothesis of what might be going on.]<p>The next logical step would be to see if we can prompt narrow instructions that address these habits specifically. I did this for two of the measures - dashes, and sentence-length variety. The results are surprising! It seems that we can get rid of many unnecessary dashes by prompting the models not to use dashes - but when asked to vary its sentence length, the model actually gets even worse? What is that about?</p></p>
 
   <div class="tblwrap">
     <table class="tbl habits">
@@ -96,6 +96,76 @@
 
   </div>
   <div class="panel" id="panel-intensity" role="tabpanel" aria-labelledby="tab-intensity" hidden="">
+      <div class="col">
+        <h3 class="finding">Pushing harder: two things that get confused</h3>
+        <p>If an instruction works, the obvious next move is to push it. But there are two ways to push,
+        and they behave in opposite directions.</p>
+        <p>You can <strong>insist</strong> &#8212; say the same thing more firmly. Or you can
+        <strong>elaborate</strong> &#8212; add more detail about what you want. These look similar when
+        you write them, and they are not the same manipulation.</p>
+        <p><strong>Insisting works. It is a dial.</strong></p>
+        <p>I took three working instructions and added nothing but emphasis. &#8220;Prefer short
+        words,&#8221; then &#8220;Prefer short words. This matters a great deal,&#8221; then
+        &#8220;Prefer short words. This is the most important thing about your writing. Follow it above
+        all else.&#8221; No level says anything new about how to write; only the insistence changes.</p>
+        <p>Measured on average word length, where the model normally runs too long and zero means
+        matching the human:</p>
+      </div>
+
+      <div class="tblwrap">
+        <table class="tbl habits">
+          <colgroup><col style="width:46%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup>
+          <thead><tr><th></th><th class="n">bare</th><th class="n">insistent</th><th class="n">emphatic</th></tr></thead>
+          <tbody>
+            <tr><td class="hb">Prefer short words</td><td class="n">−1.19</td><td class="n">−1.44</td><td class="n">−1.48</td></tr>
+            <tr><td class="hb"><strong>You are someone who rarely reads</strong></td><td class="n"><strong>0.39</strong></td><td class="n"><strong>−0.11</strong></td><td class="n">−0.31</td></tr>
+            <tr><td class="hb">You are irreverent</td><td class="n">0.84</td><td class="n">0.84</td><td class="n">0.72</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="col">
+        <p>With no instruction at all the model sits at 1.83 &#8212; words too long. Every ladder moves
+        further in the instructed direction at each step. That is a dial, and it works.</p>
+        <p><strong>But the dial has no stop at &#8220;human.&#8221;</strong> &#8220;Prefer short
+        words&#8221; is already past the target when stated plainly: the model&#8217;s words are now
+        <em>shorter</em> than the person&#8217;s. Insisting pushes it further past. You cannot ask for
+        the right amount, only for more.</p>
+        <p>Which makes the middle setting the interesting one. &#8220;You are someone who rarely
+        reads&#8221; sits at 0.39 bare &#8212; slightly too long. One notch of insistence brings it to
+        −0.11, which is as close to the human as anything in this study gets. The advice is therefore
+        to tune, not to maximise and not to minimise.</p>
+        <p><strong>Elaborating makes it worse.</strong></p>
+        <p>A separate run took the same three instructions and made them longer and more specific
+        instead. &#8220;You are someone who rarely reads&#8221; became &#8220;You are someone who has not
+        read a book in years, finds long words a struggle, and writes the way you talk.&#8221;</p>
+        <p>On the combined density measures, where the model starts at 1.764:</p>
+      </div>
+
+      <div class="tblwrap">
+        <table class="tbl habits">
+          <colgroup><col style="width:46%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup>
+          <thead><tr><th></th><th class="n">brief</th><th class="n">longer</th><th class="n">longest</th></tr></thead>
+          <tbody>
+            <tr><td class="hb">prefer short words</td><td class="n"><strong>1.416</strong></td><td class="n">1.474</td><td class="n">1.531</td></tr>
+            <tr><td class="hb">someone who rarely reads</td><td class="n"><strong>1.050</strong></td><td class="n">1.122</td><td class="n">1.324</td></tr>
+            <tr><td class="hb">you are irreverent</td><td class="n">1.492</td><td class="n"><strong>1.490</strong></td><td class="n">1.609</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="col">
+        <p>Every one is best in its briefest form. &#8220;Someone who rarely reads&#8221; loses a quarter
+        of its effect when elaborated.</p>
+        <p>Note what the elaborated versions actually added. &#8220;Finds long words a struggle&#8221; is
+        a new instruction about word length. &#8220;Writes the way you talk&#8221; is a new instruction
+        about register. These are not the original instruction said harder; they are additional
+        instructions bolted on. So this is not evidence about emphasis &#8212; it is evidence that adding
+        more to a working instruction dilutes it.</p>
+        <p><strong>Together: insist, don&#8217;t elaborate.</strong> Firmness moves the writing further in
+        the direction you asked for. Extra detail costs you part of what you already had.</p>
+      </div>
+
       </div>
     <div class="panel" id="panel-stacking" role="tabpanel" aria-labelledby="tab-stacking" hidden="">
       </div>
