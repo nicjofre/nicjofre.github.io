@@ -271,7 +271,8 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
     <h3 class="finding">Some measures escape the prompt</h3>
     <p>The numbers so far all aggregate into a single score. The next step is to see which measures the
     prompts actually reach, and which they leave alone.</p>
-    <p><p>The table compares where each measure lands under the pointless prompts against where it lands under the 32 that worked. The last two columns are the difference between those two — how far the prompt moved it, and what share of the original gap that closed.<br></p>A quick note on how this is reported - each number reported is a distance from
+    <p><p>Each number is how far the model sits from its human, measured in units of how much that gap normally varies. Zero would mean a match.<sup>&#8225;</sup></p>
+    <p>The table compares where each measure lands under the pointless prompts against where it lands under the 32 that worked. The last two columns are the difference between those two — how far the prompt moved it, and what share of the original gap that closed.<br></p>A quick note on how this is reported - each number reported is a distance from
     the human, not a quantity. Take word length: the model’s words average 5.71 characters against its human’s
     4.93, a gap of 0.78 — but that gap is bigger on some topics than others, varying by about 0.36.
     So I report it as 0.78 divided by 0.36, which is 2.16. Every measure is converted the same way, and
@@ -311,6 +312,7 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
     </table>
   </div>
   <p class="tblnote">A negative figure means the model does less of it than the human, a positive one more; either way the distance from zero is the gap. The last two columns are how much of that gap closed — a plus sign is always a move toward the human, and a minus sign means the gap grew instead.</p>
+  <p class="tblnote"><sup>&#8225;</sup> The conversion, with word length as the example: the model&#8217;s words average 5.71 characters against its human&#8217;s 4.93, a gap of 0.78. That gap is bigger on some topics than others, varying by about 0.36, so it is reported as 0.78 divided by 0.36, which is 2.16. Every measure is converted the same way, which is what lets dashes and word length sit in one column.</p>
 
   <div class="col">
     <p>So the simplification dial reaches one family of habits completely and leaves the rest where it found them. And none of the 160 instructions ever names a dash, a person on the page, or a word on the over-used list — which is the next thing to test.</p>
