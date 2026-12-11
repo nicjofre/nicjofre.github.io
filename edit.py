@@ -231,12 +231,15 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
     if(!dragging){ e.preventDefault(); return; }
     dragging.classList.add('ed-dragging');
     e.dataTransfer.effectAllowed = 'move';
-    e.dataTransfer.setData('text/plain', '');
-    tools.style.display = 'none';
+    // a non-empty payload: some browsers cancel a drag that carries nothing,
+    // and the strip must stay visible because the grip lives inside it
+    e.dataTransfer.setData('text/plain', 'block');
+    tools.style.opacity = '.35';
   });
   grip.addEventListener('dragend', function(){
     if(dragging) dragging.classList.remove('ed-dragging');
     dragging = null; dropAt = null; line.style.display = 'none';
+    tools.style.opacity = '';
   });
   document.addEventListener('dragover', function(e){
     if(!dragging) return;
@@ -266,6 +269,7 @@ main [data-locked]::before{content:attr(data-locked) " - locked, ask Claude to c
     dragging.classList.remove('ed-dragging');
     mark(); setDirty(true); saveDraft();
     line.style.display = 'none'; dragging = null; dropAt = null;
+    tools.style.opacity = '';
   });
 
   document.getElementById('edadd').addEventListener('click', function(){
