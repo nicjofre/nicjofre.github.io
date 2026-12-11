@@ -126,6 +126,17 @@ table.tbl.pairtbl td.n{text-align:right;font-family:var(--mono);font-size:12px;
 table.tbl.pairtbl .gap{border-bottom:0}
 table.tbl.pairtbl th.gap{border-bottom:0}
 @media (max-width:700px){table.tbl.pairtbl{font-size:12.5px}}
+table.tbl.habits{width:100%;max-width:640px;font-size:13.5px;border-collapse:collapse;table-layout:fixed}
+table.tbl.habits th{font-size:12px;font-weight:400;color:var(--ink3);text-transform:uppercase;
+  letter-spacing:.05em;text-align:left;padding:0 0 9px;border-bottom:1px solid var(--ink);
+  vertical-align:bottom;line-height:1.3}
+table.tbl.habits th.n,table.tbl.habits td.n{text-align:right;font-family:var(--mono);
+  font-variant-numeric:tabular-nums}
+table.tbl.habits th.n{font-family:var(--sans);padding-left:8px}
+table.tbl.habits td{padding:7px 0;border-bottom:1px solid var(--rule)}
+table.tbl.habits td.hb{padding-right:14px}
+table.tbl.habits td.n{font-size:12.5px;color:var(--ink2);padding-left:8px}
+table.tbl.habits td.mv{color:var(--ink);font-weight:600}
 .turns{margin:36px 0;max-width:700px;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .turns .turn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0;border-top:1px solid var(--rule)}
 .turns .turn:first-child{border-top:0}
