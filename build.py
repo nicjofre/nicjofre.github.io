@@ -113,18 +113,19 @@ figure{margin:56px 0;max-width:860px}
 }
 .tblwrap{margin:30px 0 44px;max-width:860px;overflow-x:auto}
 /* one table, so a row on the left and a row on the right always share a height */
-table.tbl.pairtbl{width:100%;font-size:13.5px;line-height:1.45;border-collapse:collapse}
+table.tbl.pairtbl{width:100%;font-size:13.5px;line-height:1.45;border-collapse:collapse;
+  table-layout:fixed}   /* fixed, so content length cannot make one half wider */
 table.tbl.pairtbl th{font-size:13.5px;font-weight:600;color:var(--ink);text-transform:none;
   letter-spacing:0;text-align:left;padding:0 0 9px;border-bottom:1px solid var(--ink)}
 table.tbl.pairtbl td{padding:8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-table.tbl.pairtbl td.rk{width:24px;padding-right:9px;font-family:var(--mono);font-size:11px;
+table.tbl.pairtbl td.rk{padding-right:9px;font-family:var(--mono);font-size:11px;
   color:var(--ink3);text-align:right;font-weight:400}
 table.tbl.pairtbl td.ins{padding-right:12px;font-weight:400}
-table.tbl.pairtbl td.n{width:46px;text-align:right;font-family:var(--mono);font-size:12px;
+table.tbl.pairtbl td.n{text-align:right;font-family:var(--mono);font-size:12px;
   font-variant-numeric:tabular-nums;color:var(--ink2)}
-table.tbl.pairtbl .gap{width:40px;border-bottom:0}
+table.tbl.pairtbl .gap{border-bottom:0}
 table.tbl.pairtbl th.gap{border-bottom:0}
-@media (max-width:700px){table.tbl.pairtbl{font-size:12.5px}table.tbl.pairtbl .gap{width:18px}}
+@media (max-width:700px){table.tbl.pairtbl{font-size:12.5px}}
 .turns{margin:36px 0;max-width:700px;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .turns .turn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0;border-top:1px solid var(--rule)}
 .turns .turn:first-child{border-top:0}
