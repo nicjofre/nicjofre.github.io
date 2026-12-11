@@ -290,7 +290,7 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
         <tr class="g-good"><td class="hb">-ing clauses</td><td class="n">0.60</td><td class="n">0.32</td><td class="n mv">+0.28</td><td class="n pc">+47%</td></tr>
         <tr class="g-good"><td class="hb">-ing phrases after nouns</td><td class="n">0.42</td><td class="n">0.20</td><td class="n mv">+0.22</td><td class="n pc">+52%</td></tr>
         <tr class="g-good"><td class="hb">words on the over-used list <sup>†</sup></td><td class="n">—</td><td class="n">—</td><td class="n mv">—</td><td class="n pc">+22%</td></tr>
-        <tr class="grp g-flat"><td colspan="5"><span class="dot"></span>Did not move · 3</td></tr>
+        <tr class="grp g-flat"><td colspan="5"><span class="dot"></span>Did not move · 3 <sup>*</sup></td></tr>
         <tr class="g-flat"><td class="hb">dashes</td><td class="n">1.77</td><td class="n">1.60</td><td class="n mv">+0.17</td><td class="n pc">+10%</td></tr>
         <tr class="g-flat"><td class="hb">passives with no doer</td><td class="n">−0.68</td><td class="n">−0.70</td><td class="n mv">−0.02</td><td class="n pc">−3%</td></tr>
         <tr class="g-flat"><td class="hb">semicolons</td><td class="n">−0.26</td><td class="n">−0.26</td><td class="n mv">0.00</td><td class="n pc">0%</td></tr>
@@ -305,6 +305,7 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
   
   <p class="tblnote"><sup>†</sup> This row has to be counted differently. All the other measures divide the gap by how much the gap varies (Cohen's d). Here both those numbers shrank together, so the division came out flat even though the model plainly used fewer of these words. So I counted the words instead: 28,631 per million under the pointless prompts, 24,034 under the ones that worked, against the human’s 7,719. That is 22% of the gap.</p>
   <p class="tblnote"><sup>§</sup> Too small to be sure. Two pointless prompts already differ from each other by 0.05 on this measure, and the good prompts differ from them by 0.08 — a bit more, but not enough more to call it a real change.</p>
+  <p class="tblnote"><sup>*</sup> These did shift a little, but not more than the measure shifts on its own. Swap one pointless prompt for another &#8212; <em>you own a bicycle</em> for <em>you were born on a Tuesday</em> &#8212; and the dash rate moves by about 0.16 all by itself. The good prompts moved it 0.17. People on the page only wobbles by 0.06, which is why its near-identical 0.18 counts and this does not.</p>
 
   </div>
   <div class="panel" id="panel-intensity" role="tabpanel" aria-labelledby="tab-intensity" hidden="">
