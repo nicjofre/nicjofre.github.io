@@ -334,6 +334,15 @@ def normalise(html):
 
     html = re.sub(r"<div>(.*?)</div>", bare_div, html, flags=re.S)
     html = re.sub(r'<div class="col">\s*</div>\s*', "", html)   # empty leftovers
+
+    # Typing into empty space can leave a bare text node with no element around
+    # it. The editor only puts controls on elements, so such text cannot be
+    # clicked, labelled or deleted. Wrap any loose run in a paragraph.
+    def wrap_loose(m):
+        txt = m.group(1)
+        return m.group(0) if not txt.replace('&nbsp;', ' ').strip() else f"{m.group(0)[:m.group(0).index(txt)]}<p>{txt.strip()}</p>"
+    html = re.sub(r'(?<=</p>)\s*\n\s*([^<\s][^<]*)', lambda m: '\n    <p>' + m.group(1).strip() + '</p>'
+                  if m.group(1).replace('&nbsp;', ' ').strip() else m.group(0), html)
     html = re.sub(r"<p>(.*?)</p>", split, html, flags=re.S)
     html = re.sub(r"(&nbsp;|\s)+</p>", "</p>", html)        # trailing spaces
     html = re.sub(r"<p>\s*(<br\s*/?>)?\s*</p>\s*", "", html)  # empty paragraphs
