@@ -111,7 +111,15 @@ figure{margin:56px 0;max-width:860px}
   .tablist{gap:2px;padding-left:0}
   .tablist button{font-size:13.5px;padding:8px 11px 7px}
 }
-.tblwrap{margin:44px 0;max-width:860px;overflow-x:auto}
+.tblwrap{margin:22px 0 44px;max-width:860px;overflow-x:auto}
+h3.tbltitle{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:40px 0 0}
+table.tbl.rank{max-width:760px;font-size:14.5px}
+table.tbl.rank th:first-child,table.tbl.rank td.rk{width:30px;padding-right:14px;
+  font-family:var(--mono);font-size:12px;color:var(--ink3);font-weight:400;text-align:right}
+table.tbl.rank td:nth-child(2){width:auto;white-space:normal;font-weight:400;padding-right:22px}
+table.tbl.rank td.cat{width:170px;color:var(--ink3);font-size:13px;white-space:nowrap;padding-right:18px}
+table.tbl.rank td.n{width:62px;text-align:right;font-family:var(--mono);font-size:13px;
+  font-variant-numeric:tabular-nums;padding-right:0}
 .turns{margin:36px 0;max-width:700px;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .turns .turn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0;border-top:1px solid var(--rule)}
 .turns .turn:first-child{border-top:0}
