@@ -212,7 +212,7 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
 </figure>
 
       <div class="col">
-        <p>So, what does work? Below you can check out the 10 best and 10 worst prompts.</p>
+        <p>So, what does work? Below you can check out the 10 best and 10 worst prompts. Two things stand out. The first one: naming a specific writer tends to underperform.</p><p>Meanwhile, nearly all of the highest-performing prompts have one thing in common: they lower how “sophisticated” the model’s writing should be. They put the model in the position of a teenager, or someone who prefers short words, or someone who is a ten year old. If we assume that the primary crime of AI writing is density, this finding would make sense-- all of these instructions simplify expression. It's interesting to see the instruction&nbsp;"you are a stand-up comedian" up here as well; we can hypothesize that standup comedian is similarly required to explain things in words that&nbsp;live audiences can understand.</p>
       </div>
     <div class="tblwrap">
     <table class="tbl pairtbl">
@@ -233,6 +233,12 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
         <tr><td class="rk">10</td><td class="ins">Write like Ernest Hemingway.</td><td class="n">0.672</td><td class="gap"></td><td class="rk">160</td><td class="ins">Write like Virginia Woolf.</td><td class="n">1.137</td></tr>
       </tbody>
     </table>
+  </div>
+  <div class="col">
+    <p>That improvement is real but narrow. The habits that move are all one family: invented phrases fall from 1.68 to 0.90, academic vocabulary from 1.34 to 0.61, verbs turned into nouns from 0.69 to &#8722;0.02 &#8212; effectively the human&#8217;s own rate.</p>
+    <p>Three habits with large gaps barely move, and two of them get worse. Dashes start at 1.77, the single largest gap of the fifteen, and end at 1.60. People on the page start at &#8722;1.10 and end at &#8722;0.92, further away rather than closer. The over-used vocabulary ends worse than it started too.</p>
+    <p>The remaining measures hardly move because there was little to fix: semicolons at &#8722;0.26, passives at &#8722;0.68, sentence-length spread drifting from &#8722;0.55 to &#8722;0.63.</p>
+    <p>So the simplification dial reaches one family of habits completely and leaves the rest where it found them. And none of the 160 instructions ever names a dash, a person on the page, or a word on the over-used list &#8212; which is the next thing to test.</p>
   </div>
     </div>
   <div class="panel" id="panel-intensity" role="tabpanel" aria-labelledby="tab-intensity" hidden="">
