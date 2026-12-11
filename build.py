@@ -20,6 +20,7 @@ CSS = """<style>
 :root{
   --paper:#FFFFFF; --ink:#1A1A1A; --ink2:#595959; --ink3:#8C8C8C;
   --rule:#E6E6E6; --band:#F2F2F2; --dot:#1A1A1A;
+  --good:#2E6F4E; --bad:#A8521C; --flat:#6B6B6B; --unk:#5E6C7A;
   --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --col:620px;
@@ -141,9 +142,20 @@ table.tbl.habits td.hb{padding-right:14px}
 table.tbl.habits td.n{font-size:12.5px;color:var(--ink2);padding-left:8px}
 table.tbl.habits td.mv{color:var(--ink);font-weight:600}
 table.tbl.habits td.pc{color:var(--ink2)}
-table.tbl.habits tr.grp td{padding:26px 0 7px;border-bottom:1px solid var(--ink);
-  font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+table.tbl.habits tr.grp td{padding:26px 0 7px;border-bottom:1px solid currentColor;
+  font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
 table.tbl.habits tbody tr.grp:first-child td{padding-top:10px}
+table.tbl.habits tr.grp .dot{display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:currentColor;margin-right:9px;vertical-align:middle}
+table.tbl.habits tr.g-good{color:var(--good)}
+table.tbl.habits tr.g-bad{color:var(--bad)}
+table.tbl.habits tr.g-flat{color:var(--flat)}
+table.tbl.habits tr.g-unk{color:var(--unk)}
+/* only the verdict columns carry the colour; the habit name stays ink */
+table.tbl.habits tbody tr:not(.grp) td.hb{color:var(--ink)}
+table.tbl.habits tbody tr:not(.grp) td.n{color:var(--ink2)}
+table.tbl.habits tbody tr:not(.grp) td.mv,
+table.tbl.habits tbody tr:not(.grp) td.pc{color:currentColor;font-weight:600}
 .turns{margin:36px 0;max-width:700px;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .turns .turn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0;border-top:1px solid var(--rule)}
 .turns .turn:first-child{border-top:0}
