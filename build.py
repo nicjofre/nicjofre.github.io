@@ -11,6 +11,7 @@ SITE = "Nicolás Elías Jofré"
 
 # url, title, nav label, description, content fragment (None = index/landing), written?
 WRITING = [
+    ("/human-writing/measuring-slop/", "Measuring slop", "measuring-slop.html", True),
     ("/human-writing/instruction-kinds/", "Prompting", "instruction-kinds.html", True),
     ("/human-writing/results/", "Results", "results.html", True),
 ]
