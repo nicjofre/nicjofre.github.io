@@ -228,12 +228,12 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
 
 <div class="tabs" data-tabs="">
   <div class="tablist" role="tablist" aria-label="Results">
-      <button type="button" role="tab" id="tab-dumbing" aria-controls="panel-dumbing" aria-selected="false" tabindex="-1">“Dumbing” works</button>
-      <button type="button" role="tab" id="tab-intensity" aria-controls="panel-intensity" aria-selected="true" tabindex="0">Intensity</button>
+      <button type="button" role="tab" id="tab-dumbing" aria-controls="panel-dumbing" aria-selected="true" tabindex="0">“Dumbing” works</button>
+      <button type="button" role="tab" id="tab-intensity" aria-controls="panel-intensity" aria-selected="false" tabindex="-1">Intensity</button>
       <button type="button" role="tab" id="tab-stacking" aria-controls="panel-stacking" aria-selected="false" tabindex="-1">Stacking</button>
       <button type="button" role="tab" id="tab-quality" aria-controls="panel-quality" aria-selected="false" tabindex="-1">Quality</button>
   </div>
-    <div class="panel" id="panel-dumbing" role="tabpanel" aria-labelledby="tab-dumbing" hidden="">
+    <div class="panel" id="panel-dumbing" role="tabpanel" aria-labelledby="tab-dumbing">
       <div class="col">
         <p>So? How did things fare - and most importantly! Is Anthropic's advice the correct advice to follow?</p><p>The short answer is no. The table below shows how the 160 prompts fared. The wide band in the middle shows where our 20 random prompts (e.g. you have brown eyes) landed. Anthropic's instructions - both the long and short version - landed within the band. This would seem to imply that Anthropic's instructions are no better than instructing a model something random (the caveat here, of course, that their instructions were developed for their specific model, and not Gemma. However, per our earlier discussion, Gemma tracks the worst habits (TO DO).)</p>
       </div>
@@ -268,9 +268,27 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
   </div>
           
     <div class="col">
-    <h3 class="finding">Some measures escape the prompt</h3>
-    <p>Above we report prompt quality through an aggregate score - how well the prompt moved all the quality measures. The next step is to disaggregate this score to see which measures the
+    <p class="">Prompts can help and hurt measures simultaneously</p><p>Every instruction does two things at once. It pulls some habits toward human writing and pushes others away. The composite score is what is left once those cancel — the net. So two instructions can land on the same score having made completely different trades: one that moved a little and broke almost nothing, another that moved a lot and broke a fair amount.</p><p>So I split the score into its two halves: how much each instruction closed the gap, and how much it opened one. These are measured on the same ten habit-groups the composite averages, and they reconcile exactly — helped minus hurt is the improvement in the composite.</p><p>That gives a way to compare instructions that the single score cannot. Take any one and ask whether another beats it twice over: helps more and hurts less at the same time. “You are writing for a child” helps 3.56 and hurts 1.18. “You are a ten-year-old” helps 3.87 and hurts 1.02 — more help and less harm, both at once. There is no situation where you would pick the first over the second, so it drops out.</p><p>“You are a teenager” survives the same test. The ten-year-old helps more, but it also hurts more, so it is not better on both counts — it is simply a different deal. Nothing gentler than the teenager helps as much.</p><p>Run that across all 140 instructions and nine survive.</p>
+      <div class="tblwrap">
+        <table class="tbl habits">
+          <colgroup><col style="width:46%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup>
+          <thead><tr><th></th><th class="n">helps</th><th class="n">hurts</th><th class="n">cost per unit</th></tr></thead>
+          <tbody>
+            <tr><td class="hb">You are someone who left school at sixteen.</td><td class="n">1.28</td><td class="n">0.03</td><td class="n">0.020</td></tr>
+            <tr><td class="hb">You are a teenager.</td><td class="n">2.16</td><td class="n">0.09</td><td class="n">0.043</td></tr>
+            <tr><td class="hb">You are writing for a close friend.</td><td class="n">2.42</td><td class="n">0.22</td><td class="n">0.092</td></tr>
+            <tr><td class="hb">You are writing for your younger self.</td><td class="n">3.00</td><td class="n">0.38</td><td class="n">0.125</td></tr>
+            <tr><td class="hb">You are a stand-up comedian.</td><td class="n">3.37</td><td class="n">0.78</td><td class="n">0.230</td></tr>
+            <tr><td class="hb">You are a ten-year-old.</td><td class="n">3.87</td><td class="n">1.02</td><td class="n">0.265</td></tr>
+            <tr><td class="hb">Prefer short words, because a long word makes the reader work harder for the same meaning.</td><td class="n">4.04</td><td class="n">1.70</td><td class="n">0.419</td></tr>
+            <tr><td class="hb">Prefer short words.</td><td class="n">4.14</td><td class="n">2.18</td><td class="n">0.526</td></tr>
+            <tr><td class="hb">Write like Ernest Hemingway.</td><td class="n">4.34</td><td class="n">2.48</td><td class="n">0.570</td></tr>
+          </tbody>
+        </table>
+      </div>
+<p>The order is the finding. Sorted by how much each instruction helps, the price of that help rises at every single step — from 0.02 for the gentlest to 0.57 for the strongest, with no exceptions. Nothing gives you a lot for nothing. Every extra bit of improvement costs more than the bit before it.</p><p>“Prefer short words” is the clearest case. It buys 7% more improvement than “You are a ten-year-old” and charges more than twice the damage for it. On the composite alone the two look a hair apart, at 0.663 and 0.575. The price is invisible until you split the score.</p><h3 class="finding">Some measures escape the prompt</h3><p class="">Above we report prompt quality through an aggregate score - how well the prompt moved all the quality measures. The next step is to disaggregate this score to see which measures the
     prompts actually reach, and which they fail to help.</p>
+    
     <p>The table below does this. It compares how far the measure is from the human writing in two different conditions - when given a pointless prompts, and when given the winning prompts.&nbsp;<span style="font-family: var(--sans);">The third column is how much closer to the human the prompt moved us, and the final column what percentage of the total gap was fixed.&nbsp;</span></p><div class="tblwrap">
     <table class="tbl habits">
       <colgroup><col style="width:40%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:15%"></colgroup>
@@ -317,7 +335,7 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
   <p class="tblnote"><sup>*</sup> These did shift a little, but not more than the measure shifts on its own. Swap one pointless prompt for another — <em>you own a bicycle</em> for <em>you were born on a Tuesday</em> — and the dash rate moves by about 0.16 all by itself. The good prompts moved it 0.17. People on the page only wobbles by 0.06, which is why its near-identical 0.18 counts and this does not.</p>
 
   </div>
-  <div class="panel" id="panel-intensity" role="tabpanel" aria-labelledby="tab-intensity">
+  <div class="panel" id="panel-intensity" role="tabpanel" aria-labelledby="tab-intensity" hidden="">
       <div class="col">
         
         <p>A reasonable impulse, once you find a prompt that works, is to try to push it further, to have the model do more of that same thing.</p>
@@ -326,19 +344,7 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
         
         <p>First, I took three working instructions and added nothing but emphasis. “Prefer short words,”
         then “Prefer short words. This matters a great deal,” then “Prefer short words. This is
-        the most important thing about your writing. Follow it above all else.”&nbsp;<p>The table below shows how the word length measure changes across these instructions. In general, the trend is that emphasizing the instruction does, in fact, deliver more of the desi</p></p>
-        </div>
-
-      <div class="col">
-        <p>Every ladder moves
-        further in the instructed direction at each step. So, good news - prompting for intensity points desired prompts further into the direction they're already pushing. The problem is that d<strong>ial has no stop at “human.”</strong>&nbsp;“Prefer short words” is already past the target when stated plainly: the model’s words are now&nbsp;<em>shorter</em>&nbsp;than the person’s. Insisting pushes it further past. You cannot ask for the right amount, only for more.</p>
-        
-        
-        <p>I then scored the same ladder on three other
-        habits at once:</p>
-      </div>
-
-      <div class="tblwrap">
+        the most important thing about your writing. Follow it above all else.”</p><p>The table below shows how a number of measures move when prompted with "prefer short words" at varying intensities.</p><div class="tblwrap">
         <table class="tbl habits">
           <colgroup><col style="width:34%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:18%"></colgroup>
           <thead><tr><th></th><th class="n">no instruction</th><th class="n">bare</th><th class="n">insistent</th><th class="n">emphatic</th></tr></thead>
@@ -350,6 +356,18 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
           </tbody>
         </table>
       </div>
+        </div>
+
+      <div class="col">
+        <p>Every ladder moves
+        further in the instructed direction at each step. So, good news - prompting for intensity points desired prompts further into the direction they're already pushing. The problem is that d<strong>ial has no stop at “human.”</strong>&nbsp;“Prefer short words” is already past the target when stated plainly: the model’s words are now&nbsp;<em>shorter</em>&nbsp;than the person’s. Insisting pushes it further past. You cannot ask for the right amount, only for more.</p>
+        
+        
+        <p>I then scored the same ladder on three other
+        habits at once:</p>
+      </div>
+
+      
 
       <div class="col">
         <p>The setting that lands word length almost exactly on the human has already dragged
