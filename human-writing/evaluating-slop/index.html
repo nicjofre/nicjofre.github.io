@@ -257,12 +257,13 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
       </div>
     <p>It's helpful to note that of these six measures, five do more or less increase density. A human might more intuitively (less elegantly) say "an analytical framework that is robust" while a model can premeditate "A robust analytical framework"; a "framework encompassing three domains" might more typically (and again, less elegantly) be said as "a framework that encompasses three domains.</p>
     <h3>DocuScope’s rhetorical moves</h3>
-    <p>DocuScope, built at Carnegie Mellon by David Kaufer and Suguru Ishizaki, counts something different: not grammar but rhetorical moves — how much a text addresses its reader, how often it names people, how certain it sounds. Thirty-six categories. Reinhart’s paper does not analyse them.</p>
-    <p><strong>Three survived.</strong></p>
+    <p>DocuScope was built at Carnegie Mellon by <a href="https://docuscope.github.io">David Kaufer and Suguru Ishizaki</a>, and it counts something different from Biber. Where Biber asks what a sentence is made of, DocuScope asks what the words are doing: describing, narrating, naming people, hedging, sounding certain. It is composed of thirty-six such categories.</p>
+    <p>Each category is a pool of words and phrases assembled in advance by its authors, so applying it is lookup rather than interpretation — nobody reads a passage and decides anything. The version I run is a <a href="https://huggingface.co/browndw/en_docusco_spacy">spaCy implementation</a> maintained by David West Brown, the same researcher behind the Biber package and a co-author on the Reinhart paper. Reinhart’s paper does not analyse these categories.</p>
+    <p>Of the thirty-six categories, <strong>three survived</strong>:</p>
       <div class="tblwrap">
         <table class="tbl habits">
           <colgroup><col style="width:36%"><col style="width:36%"><col style="width:14%"><col style="width:14%"></colgroup>
-          <thead><tr><th></th><th>example</th><th class="n">model does</th><th class="n">effect</th></tr></thead>
+          <thead><tr><th></th><th>words such as</th><th class="n">model does</th><th class="n">effect</th></tr></thead>
           <tbody>
             <tr><td class="hb">people on the page</td><td><em>Sarah</em>, <em>he</em>, <em>she</em>, <em>they</em>, <em>a teacher</em>, <em>a mother</em></td><td class="n"><strong>less</strong></td><td class="n">0.79</td></tr>
             <tr><td class="hb">academic vocabulary</td><td><em>analysis</em>, <em>mechanism</em>, <em>significant</em>, <em>structure</em></td><td class="n">more</td><td class="n">0.60</td></tr>
