@@ -52,16 +52,29 @@
     <blockquote class="instr">There’s a specific kind of quiet that settles over a crowd gathered in the dark, a silence weighted not with boredom, but with shared gravity. It’s the silence of candlelit vigils — those impromptu or deliberately organized gatherings held beneath the soft, unsteady glow of dozens of tiny flames…</blockquote>
     <p>The human’s sentences are full of particular people doing things: students who did not notice, <em>me</em> making a plea, an attendee who asked. The model has “a crowd” and “the nation,” and nobody in either of them does anything. It is also visibly denser in the way the other measures predict — <em>a silence weighted not with boredom but with shared gravity</em>, <em>impromptu or deliberately organized gatherings</em>.</p>
     <p>There is something in that pair my measures do not catch. The model’s passage is not only denser, it is more <em>abstract</em> — “the nation,” “a crowd,” “a specific kind of quiet.” The human’s is particular: liberal arts college students, a folk song, a plea made at that vigil.</p>
-    <p>Descriptive detail is what makes the gap visible, because it moves the wrong way. The model uses <em>more</em> sensory vocabulary than the human, not less — soft, unsteady, quiet — but none of it attaches to anything in particular. The measure counts the words and misses that they refer to nothing. Three of my fifteen touch abstraction sideways (verbs turned into nouns, academic vocabulary, people on the page) and none measures it directly. So specificity may be a third element alongside density and the surface habits, and it is one I have not measured.</p>
+    <p>Descriptive detail is what makes the gap visible, because it moves the wrong way. The model uses <em>more</em> sensory vocabulary than the human, not less — soft, unsteady, quiet — but none of it attaches to anything in particular. The measure counts the words and misses that they refer to nothing. Three of my fifteen touch abstraction sideways (verbs turned into nouns, academic vocabulary, people on the page) and none measures it directly. So specificity may be a third element alongside density and the surface habits, and it is one I have not measured. [To do].</p>
     
     
     <h3>The measures I built</h3>
-    <p>One borrowed count sits outside both frameworks: Antislop’s published list of over-used words and phrases, which scores <strong>0.69</strong>. It is the only one of the fifteen that is a list of specific strings rather than a structure, and the only one that will go stale as models change.</p>
+    <p>One borrowed count sits outside both frameworks: Antislop’s published list of 2,000 over-used words and 333 phrases, which scores <strong>0.69</strong>. In practice the phrases barely fire, so it behaves as a word measure. It is the only one of the fifteen that is a list of specific strings rather than a structure, and the only one that will go stale as models change.</p>
     <p>Beyond that, the two frameworks left gaps, and I only built a ruler once I had shown a gap existed.</p>
     <p><strong>Sentence-level constructions.</strong> I counted the “it’s not X, it’s Y” pivot by hand: humans 2.1 times per 10,000 words, Gemma 6.1, GPT-4o 17.3. Neither ruler registers it — it sits between individual words, which Antislop covers, and grammar, which Biber covers. So I built a ruler for the pivot, “not only… but also,” the triplet, the rhetorical question and the summarising coda.</p>
     <p><strong>Punctuation and rhythm.</strong> Neither framework counts a dash. I built a ruler for dashes, semicolons, colons, exclamation marks, sentence fragments, very short sentences, the short sentence after a long one, and how much sentence lengths vary across a passage.</p>
     <p><strong>Invented phrasing.</strong> Expressions made entirely of ordinary words that no human in the reference corpus ever put together.</p>
-    <p>About twenty measures across the three, held to the same tests as everything else. <strong>Five survived:</strong> dashes (<strong>0.76</strong>), sentence-length spread (0.60), invented phrases (0.53), semicolons (0.49) and tail “-ing” clauses (0.48).</p>
+        <p>About twenty measures across the three, held to the same test as everything else. <strong>Five survived</strong>:</p>
+      <div class="tblwrap">
+        <table class="tbl habits">
+          <colgroup><col style="width:36%"><col style="width:36%"><col style="width:14%"><col style="width:14%"></colgroup>
+          <thead><tr><th></th><th>example</th><th class="n">model does</th><th class="n">effect</th></tr></thead>
+          <tbody>
+            <tr><td class="hb">dashes</td><td>a dash used to break into a sentence &mdash; like this</td><td class="n">more</td><td class="n">0.76</td></tr>
+            <tr><td class="hb">sentence-length spread</td><td>how much the sentences vary in length across a passage</td><td class="n"><strong>less</strong></td><td class="n">0.60</td></tr>
+            <tr><td class="hb">invented phrases</td><td>a two- or three-word phrase no human in the corpus ever wrote</td><td class="n">more</td><td class="n">0.53</td></tr>
+            <tr><td class="hb">semicolons</td><td>the <em>;</em> mark</td><td class="n"><strong>less</strong></td><td class="n">0.49</td></tr>
+            <tr><td class="hb">tail &ldquo;-ing&rdquo; clauses</td><td>&ldquo;prices rose, <em>making life harder for families</em>&rdquo;</td><td class="n">more</td><td class="n">0.48</td></tr>
+          </tbody>
+        </table>
+      </div>
     <p>Dashes is the third-largest effect of all fifteen, behind only average word length and people on the page — and it comes from a ruler I wrote because neither published instrument counts punctuation. Anyone working from Biber and DocuScope alone would have missed it.</p>
     <p>And the construction that motivated the whole constructions ruler, the pivot, scored <strong>0.31</strong> and did not make the cut. The ruler earned its place on a different row than the one I built it for.</p>
     
