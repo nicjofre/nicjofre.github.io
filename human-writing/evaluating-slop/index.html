@@ -255,11 +255,22 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
           </tbody>
         </table>
       </div>
-    <p>Five of those six are the same move seen from different angles: they pack more into the noun phrase. “A framework encompassing three domains” rather than “a framework that incorporates three domains.” “A robust analytical framework” rather than “the framework is robust.”</p>
+    <p>It's helpful to note that of these six measures, five do more or less increase density. A human might more intuitively (less elegantly) say "an analytical framework that is robust" while a model can premeditate "A robust analytical framework"; a "framework encompassing three domains" might more typically (and again, less elegantly) be said as "a framework that encompasses three domains.</p>
     <h3>DocuScope’s rhetorical moves</h3>
     <p>DocuScope, built at Carnegie Mellon by David Kaufer and Suguru Ishizaki, counts something different: not grammar but rhetorical moves — how much a text addresses its reader, how often it names people, how certain it sounds. Thirty-six categories. Reinhart’s paper does not analyse them.</p>
-    <p><strong>Three survived.</strong> People on the page (<strong>0.79</strong>), academic vocabulary (0.60), and descriptive detail (0.46).</p>
-    <p>People on the page is the only measure in the whole set where the model does <em>less</em> of something, and it is not a separate finding from density: dense noun phrases crowd people out.</p>
+    <p><strong>Three survived.</strong></p>
+      <div class="tblwrap">
+        <table class="tbl habits">
+          <colgroup><col style="width:36%"><col style="width:36%"><col style="width:14%"><col style="width:14%"></colgroup>
+          <thead><tr><th></th><th>example</th><th class="n">model does</th><th class="n">effect</th></tr></thead>
+          <tbody>
+            <tr><td class="hb">people on the page</td><td>names, <em>he</em>, <em>she</em>, <em>they</em>, and what kind of person someone is &mdash; a teacher, a mother</td><td class="n"><strong>less</strong></td><td class="n">0.79</td></tr>
+            <tr><td class="hb">academic vocabulary</td><td><em>analysis</em>, <em>mechanism</em>, <em>significant</em>, <em>structure</em></td><td class="n">more</td><td class="n">0.60</td></tr>
+            <tr><td class="hb">descriptive detail</td><td><em>shimmering</em>, <em>faint</em>, <em>palpable</em></td><td class="n">more</td><td class="n">0.46</td></tr>
+          </tbody>
+        </table>
+      </div>
+    <p>People on the page is the largest of the four measures where the model does <em>less</em> rather than more &mdash; the others are sentence-length spread, semicolons and passives with no doer. It is also not a separate finding from density: dense noun phrases crowd people out.</p>
     <h3>The measures I built</h3>
     <p>One borrowed count sits outside both frameworks: Antislop’s published list of over-used words and phrases, which scores <strong>0.69</strong>. It is the only one of the fifteen that is a list of specific strings rather than a structure, and the only one that will go stale as models change.</p>
     <p>Beyond that, the two frameworks left gaps, and I only built a ruler once I had shown a gap existed.</p>
