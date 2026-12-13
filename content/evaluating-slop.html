@@ -56,12 +56,12 @@
     
     
     <h3>The measures I built</h3>
-    <p>One borrowed count sits outside both frameworks: Antislop’s published list of 2,000 over-used words and 333 phrases, which scores <strong>0.69</strong>. In practice the phrases barely fire, so it behaves as a word measure. It is the only one of the fifteen that is a list of specific strings rather than a structure, and the only one that will go stale as models change.</p>
-    <p>Beyond that, the two frameworks left gaps, and I only built a ruler once I had shown a gap existed.</p>
-    <p><strong>Sentence-level constructions.</strong> I counted the “it’s not X, it’s Y” pivot by hand: humans 2.1 times per 10,000 words, Gemma 6.1, GPT-4o 17.3. Neither ruler registers it — it sits between individual words, which Antislop covers, and grammar, which Biber covers. So I built a ruler for the pivot, “not only… but also,” the triplet, the rhetorical question and the summarising coda.</p>
-    <p><strong>Punctuation and rhythm.</strong> Neither framework counts a dash. I built a ruler for dashes, semicolons, colons, exclamation marks, sentence fragments, very short sentences, the short sentence after a long one, and how much sentence lengths vary across a passage.</p>
+    <p>These follow the more obvious approach: operationalise and count the things other people have already noticed. One borrowed count sits outside both frameworks &mdash; Antislop&rsquo;s published list of 2,000 over-used words and 333 phrases, which scores <strong>0.69</strong>. In practice the phrases barely fire, so it behaves as a word measure. Beyond that, the two frameworks left gaps, and I only built a ruler once I had shown a gap existed.</p>
+    <p><strong>Sentence-level constructions.</strong> The ideas here come from the catalogue maintained by the Wikipedia editors who remove AI text from the encyclopedia: the pivot &ldquo;not this, but that,&rdquo; coordinated triples, and others. Every definition had to be mechanical and count every instance, with no judgement case by case. The hardest was an &ldquo;-ing&rdquo; phrase ending a sentence after a comma &mdash; identifying the &ldquo;-ing&rdquo; word is not enough, since the parser has to label every word by the word that governs it. One I wanted and could not use was the summarising coda, because these passages do not necessarily end within their 500 words.</p>
+    <p>I also counted the pivot by hand, to show the gap was real before building anything: humans used it 2.1 times per 10,000 words, Gemma 6.1, GPT-4o 17.3. Neither published ruler registers it at all. It sits between individual words, which Antislop covers, and grammar, which Biber covers, and nobody was looking there.</p>
+    <p><strong>Punctuation and rhythm.</strong> These were things I suspected without a record behind them. They came from a hunch that models are oddly dramatic. I counted dashes, semicolons, colons, exclamation marks, rhetorical questions, sentence fragments, very short sentences, the short sentence following a long one, and how much sentence lengths vary across a passage.</p>
     <p><strong>Invented phrasing.</strong> Expressions made entirely of ordinary words that no human in the reference corpus ever put together.</p>
-        <p>About twenty measures across the three, held to the same test as everything else. <strong>Five survived</strong>:</p>
+    <p>About twenty measures across the three, held to the same test as everything else. <strong>Five survived</strong>:</p>
       <div class="tblwrap">
         <table class="tbl habits">
           <colgroup><col style="width:36%"><col style="width:36%"><col style="width:14%"><col style="width:14%"></colgroup>
@@ -75,12 +75,9 @@
           </tbody>
         </table>
       </div>
-    <p>Dashes is the third-largest effect of all fifteen, behind only average word length and people on the page — and it comes from a ruler I wrote because neither published instrument counts punctuation. Anyone working from Biber and DocuScope alone would have missed it.</p>
+    <p>These are roughly what you would expect. Invented phrasing fits the sense of building density. Dashes and semicolons make sense as a pair moving in opposite directions &mdash; the model reaches for one mark and avoids the other. Sentence-length spread may belong in that same family.</p>
+    <p>Dashes is the third-largest effect of all fifteen, behind only average word length and people on the page, and it comes from a ruler I wrote because neither published instrument counts punctuation. Anyone working from Biber and DocuScope alone would have missed it.</p>
     <p>And the construction that motivated the whole constructions ruler, the pivot, scored <strong>0.31</strong> and did not make the cut. The ruler earned its place on a different row than the one I built it for.</p>
-    
-    
-    
-    <p>In general, my impression is that each of these measures points at text becoming for lack of a better term, becoming more “dense” – basically packing more content into a tighter space. Look, for instance, at “-ing” phrases after nouns. The example of this move is “a framework encompassing three domains”. In conversation, it is likely that I might say “a framework that incorporates three domains”. A similar thing happens with describing words before nouns. A natural way to describe a noun in conversation might be to say, “the framework is robust” rather than to say “a robust analytical framework”. It is, I think, often too clever, almost premeditated to be human.</p>
     <h3>Part 2: AI signature</h3>
     <p>The second set of measures follow the more obvious approach, which is to operationalize or count the things that others have mentioned. Antislop gives us the best look at the overused strings. Then, we operationalize a few more measures across a few categories.</p>
     <p>The first one included sentence-level constructions. The Wikipedia catalogue maintained by editors who remove AI text from wikipedia, and included things like the pivote “not this, but that”, or coordinated triples. Definitions had to be mechanical and count every instance, with no judgement applied case by case (The most complicated of these is one describing an “-ing” phase that ends a sentence after a comma. In addition to identifying the “ing” word, it needs to label every word in relationship to the word that governs it. One thing I wanted to test is a summarizing coda - which couldn’t be used since these samples didn’t necessarily end within the 500 words.)</p>
