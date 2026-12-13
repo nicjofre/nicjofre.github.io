@@ -281,64 +281,64 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
     
     
     <h3>The measures I built</h3>
-    <p>These follow the more obvious approach: operationalise and count the things other people have already noticed. One borrowed count sits outside both frameworks &mdash; Antislop&rsquo;s published list of 2,000 over-used words and 333 phrases, which scores <strong>0.69</strong>. In practice the phrases barely fire, so it behaves as a word measure. Beyond that, the two frameworks left gaps, and I only built a ruler once I had shown a gap existed.</p>
-    <p><strong>Sentence-level constructions.</strong> The ideas here come from the catalogue maintained by the Wikipedia editors who remove AI text from the encyclopedia: the pivot &ldquo;not this, but that,&rdquo; coordinated triples, and others. Every definition had to be mechanical and count every instance, with no judgement case by case. The hardest was an &ldquo;-ing&rdquo; phrase ending a sentence after a comma &mdash; identifying the &ldquo;-ing&rdquo; word is not enough, since the parser has to label every word by the word that governs it. One I wanted and could not use was the summarising coda, because these passages do not necessarily end within their 500 words.</p>
-    <p>I also counted the pivot by hand, to show the gap was real before building anything: humans used it 2.1 times per 10,000 words, Gemma 6.1, GPT-4o 17.3. Neither published ruler registers it at all. It sits between individual words, which Antislop covers, and grammar, which Biber covers, and nobody was looking there.</p>
-    <p><strong>Punctuation and rhythm.</strong> These were things I suspected without a record behind them. They came from a hunch that models are oddly dramatic. I counted dashes, semicolons, colons, exclamation marks, rhetorical questions, sentence fragments, very short sentences, the short sentence following a long one, and how much sentence lengths vary across a passage.</p>
+    <p>These follow the more obvious approach: operationalise and count the things other people have already noticed.</p>
+    <p><strong>Sentence-level constructions.</strong> The ideas here come from my own experience and from the catalogue maintained by the Wikipedia editors who remove AI text from the encyclopedia: the pivot “not this, but that,” coordinated triples, and others.</p>
+    
+    <p><strong>Punctuation and rhythm.</strong>&nbsp;I counted dashes, semicolons, colons, exclamation marks, rhetorical questions, sentence fragments, very short sentences, the short sentence following a long one, and how much sentence lengths vary across a passage.</p>
     <p><strong>Invented phrasing.</strong> Expressions made entirely of ordinary words that no human in the reference corpus ever put together.</p>
-    <p>About twenty measures across the three, held to the same test as everything else. <strong>Five survived</strong>:</p>
+    <p>Of these original measures, the following three survived:</p>
       <div class="tblwrap">
         <table class="tbl habits">
           <colgroup><col style="width:36%"><col style="width:36%"><col style="width:14%"><col style="width:14%"></colgroup>
           <thead><tr><th></th><th>example</th><th class="n">model does</th><th class="n">effect</th></tr></thead>
           <tbody>
-            <tr><td class="hb">dashes</td><td>a dash used to break into a sentence &mdash; like this</td><td class="n">more</td><td class="n">0.76</td></tr>
+            <tr><td class="hb">dashes</td><td>a dash used to break into a sentence — like this</td><td class="n">more</td><td class="n">0.76</td></tr>
             <tr><td class="hb">sentence-length spread</td><td>how much the sentences vary in length across a passage</td><td class="n"><strong>less</strong></td><td class="n">0.60</td></tr>
             <tr><td class="hb">invented phrases</td><td>a two- or three-word phrase no human in the corpus ever wrote</td><td class="n">more</td><td class="n">0.53</td></tr>
             <tr><td class="hb">semicolons</td><td>the <em>;</em> mark</td><td class="n"><strong>less</strong></td><td class="n">0.49</td></tr>
-            <tr><td class="hb">tail &ldquo;-ing&rdquo; clauses</td><td>&ldquo;prices rose, <em>making life harder for families</em>&rdquo;</td><td class="n">more</td><td class="n">0.48</td></tr>
+            <tr><td class="hb">tail “-ing” clauses</td><td>“prices rose, <em>making life harder for families</em>”</td><td class="n">more</td><td class="n">0.48</td></tr>
           </tbody>
         </table>
       </div>
-    <p>These are roughly what you would expect. Invented phrasing fits the sense of building density. Dashes and semicolons make sense as a pair moving in opposite directions &mdash; the model reaches for one mark and avoids the other. Sentence-length spread may belong in that same family.</p>
-    <p>Dashes is the third-largest effect of all fifteen, behind only average word length and people on the page, and it comes from a ruler I wrote because neither published instrument counts punctuation. Anyone working from Biber and DocuScope alone would have missed it.</p>
-    <p>And the construction that motivated the whole constructions ruler, the pivot, scored <strong>0.31</strong> and did not make the cut. The ruler earned its place on a different row than the one I built it for.</p>
-    <h3>Part 2: AI signature</h3>
-    <p>The second set of measures follow the more obvious approach, which is to operationalize or count the things that others have mentioned. Antislop gives us the best look at the overused strings. Then, we operationalize a few more measures across a few categories.</p>
-    <p>The first one included sentence-level constructions. The Wikipedia catalogue maintained by editors who remove AI text from wikipedia, and included things like the pivote “not this, but that”, or coordinated triples. Definitions had to be mechanical and count every instance, with no judgement applied case by case (The most complicated of these is one describing an “-ing” phase that ends a sentence after a comma. In addition to identifying the “ing” word, it needs to label every word in relationship to the word that governs it. One thing I wanted to test is a summarizing coda - which couldn’t be used since these samples didn’t necessarily end within the 500 words.)</p>
-    <p>The second category were things I suspected without necessarily having a record behind it. They all came from a hunch that models are oddly dramatic. I counted dashes, semicolons, colons, exclamation marks, rhetorical questions, sentence fragments, very short sentences, the short sentence following a long one, and how much sentence lengths vary across a passage.</p>
-    <p>Finally, I also tested invented phrasing: expressions made entirely of ordinary words that no human in the reference corpus ever put together. Twenty-odd measures across the three, held to the same three tests as everything else.</p>
-    <p>In the end, we arrive at five additional measures, which are fairly expected based on what we understand about slop. Invented phrasing aligns with our sense of building density, and the difference between dashes and semicolons make sense as trends that go in opposite directions. Sentence length spread may fall into this same category.</p>
-    <p>**need to make a comment about detection</p>
-    <h3>TOWARD A THEORY OF SLOP</h3>
-    <p>One thing the field has to do in order to improve this problem is to come up with measures of sloppiness. The goal is to arrive at measures that are countable.</p>
-    <p>The approach that I took was to first identify existing frameworks that measure how prose is put together at different levels.</p>
-    <p>The first is Biber's tagset is a list of 66 grammatical features — passive sentences, contractions, verbs turned into nouns, clauses opening with "-ing" — assembled in 1988 to describe how different kinds of writing are put together.</p>
-    <p>DocuScope, developed at Carnegie Mellon, counts something different: rhetorical moves, like how much a text addresses its reader, how often it mentions people, how positive it sounds.</p>
-    <p>And Antislop's banned list supplies 333 specific words and phrases that one research group found models produce far more often than humans do.</p>
-    <p>Together these gave me around 105 countable features of prose. They are not 105 independent signals — many move together, and working out how many distinct things they actually represent turned out to be its own problem, which I come back to below. My goal at this stage was narrower: to identify which of them could reliably separate a model's writing from the human's.</p>
-    <p>In order to do this, I used a corpus assembled by Reinhart, built specifically for this kind of comparison. It contains 8,290 human-written documents, each cut into two halves of roughly 500 words. In order to compare rates between humans and models, you use the first half of a document, then have the model complete the subsequent 500 words. You are then able to count what the model wrote versus what the human wrote.</p>
-    <p>I drew 300 prompts from it, 50 each from six genres: academic writing, blogs, fiction, which seemed like things that are common tasks.</p>
-    <p>A measure had to pass three things to stay. Did my counter agree with the published one. Did the model differ from its paired human consistently, at an effect of 0.40 or more. And did that hold inside each genre separately rather than only on average.</p>
-    <p>Why an effect of .40 or more?</p>
-    <p>The number reported for each feature is not a rate but a measure of consistency. For every document I take the model's count minus that of the specific human it was paired with, then divide the average of those differences by how much they vary. A model that sits a little above its human every time scores high; one that sometimes greatly exceeds the human and sometimes falls below scores low, even where the average gap is large.</p>
-    <p>This matters because rates alone can mislead in both directions. Average word length is the clearest case: models use words only about 1.14 times as long as their humans, which as a ratio is the least striking number on the board. But human writers vary very little on word length, so a fourteen percent shift places the model outside the human range almost every time — giving it the largest effect of anything measured. A rate count would have ranked it last.</p>
-    <p>The reverse also occurs: two features showed large average gaps while beating their paired human only about half the time — a sizeable difference with no dependable direction. That is invisible in a ratio and is why the board ranks by consistency rather than magnitude.</p>
+    <p>These are roughly what you would expect, with the sad exception that we lost the most annoying (in my opinion) of the bunch - the cursed "it's not x, it's y" pivot.</p>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     <p>In total, this left us with:</p>
-    <p>Eight of the ten are the same move seen from different angles. Longer words, more adjectives stacked before nouns, verbs turned into nouns, more academic vocabulary, "-ing" phrases trailing nouns — all of these do one thing: they pack more into the noun phrase.</p>
-    <p>And the other two are the same move's consequence. People-on-the-page goes down — the only measure in the set where models do less of something — and agentless passives go up.</p>
-    <p>The three borrowed rulers left gaps, and I only built a measure once I had shown one existed.</p>
-    <p>The gap I could demonstrate most clearly was sentence-level constructions. I counted the "it's not X, it's Y" pivot by hand across the same passages: humans used it 2.1 times per 10,000 words, Gemma 6.1, GPT-4o 17.3. Neither published ruler registers it as anything at all — it sits between individual words, which the Antislop list covers, and grammar, which Biber covers, and nothing was looking there. So I built a small ruler for sentence-level moves: the pivot, "not only… but also," the rhetorical question, the triplet, the summarising coda.</p>
-    <p>The second gap was punctuation and rhythm, which neither ruler counts. I built a ruler for shape: dashes, semicolons, how much sentence lengths vary, very short sentences, sentence fragments, exclamation marks. The third was invented phrasing — expressions that scarcely appear in human writing at all.</p>
-    <p>That added about twenty measures of my own, and I held them to the same three tests. Five survived.</p>
-    <p>From the shape ruler: dashes at 0.76, sentence-length spread at 0.60, semicolons at 0.49. From the constructions ruler, one row: tail "-ing" clauses at 0.48. And invented phrases at 0.53. Exclamation marks, colons, sentence fragments, rhetorical questions, coordinated triples and summarising codas all came in under the line.</p>
-    <p>So did the pivot. The construction that motivated the entire constructions ruler scored 0.31 and did not make the cut — the ruler earned its place on a different row than the one I built it for. The crypticness measure I built separately didn't transfer to this corpus at all.</p>
-    <p>What that leaves is fifteen measures: ten from the borrowed frameworks, five of my own. The ordering matters more than the count. Dashes is the third-largest effect on the entire board, and it comes from a ruler I wrote because neither published instrument counts punctuation. Anyone working from Biber and DocuScope alone would have missed it.</p>
-    <p>Several of these measures are obviously the same habit seen from different angles, which raises the question of why I kept them apart.</p>
-    <p>For scoring, I didn't. When ranking instructions later in the project, the density measures are averaged together before being averaged against anything else — otherwise one underlying habit gets four votes and drowns out everything measured once.</p>
-    <p>But I kept the individual rows on the board, for three reasons. They correlate at 0.78 to 0.92, which is high and is not identical. They come from different instruments, and merging them loses the fact that one of them came from a ruler I had to build. And collapsing is irreversible: once four measures become one score, you can never afterwards ask which of them moved.</p>
-    <p>That last reason stopped being hypothetical later. When I extracted a separate direction for each measure and steered them one at a time, the cluster came apart — nominalisation could be driven to the human rate while word length sat untouched. Had I merged the four into a single density score, that result would have been invisible; the composite would have shifted slightly and told me nothing about which part produced the shift.</p>
-    <p>The general form of the lesson: measures that move together when you watch a model write do not necessarily move together when you reach inside it.</p>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     <h3>Which of these habits matter most?</h3>
     <p>Fifteen measures is too many to act on. Some must matter more than others. But "matter" can mean three different things, and only one of them is measurable here.</p>
     <p>It could mean <strong>the habit the model is worst at</strong> — where it deviates furthest from the person who wrote the same piece. That I can measure.</p>
@@ -361,11 +361,12 @@ footer{max-width:var(--col);font-size:13.5px;color:var(--ink3);margin-top:96px}
           </tbody>
         </table>
       </div>
-    <p><strong>Density dominates.</strong> Five of those seven — long words, missing people, stacked adjectives, academic vocabulary, verbs turned into nouns — are the same underlying habit of packing too much into each sentence. It is the largest gap on the board and the only one where every model, without exception, goes the same way.</p>
+    <p><strong>Density dominates.</strong> Five of those seven — long words, missing people, stacked adjectives, academic vocabulary, verbs turned into nouns — move together, the first three correlating at 0.78 to 0.92. In the writing they behave as one habit of packing too much into each sentence. It is the largest gap on the board and the only one where every model, without exception, goes the same way.</p>
+    <p>Whether they are one habit <em>inside</em> the model is less clear, and I would not claim the mechanism. When I extracted a direction for people on the page and pushed on it, that measure went from 0.69 away from the human to <strong>0.02</strong> while average word length did not move at all, sitting at +1.10 throughout. If missing people were simply a consequence of packing, that should not have been possible. The result is non-monotonic and so not settled — but it is enough that &ldquo;dense noun phrases crowd people out&rdquo; is a hypothesis here rather than a finding.</p>
     <p><strong>Two things in the ordering are worth separate notice.</strong></p>
     <p>Dashes is the only habit in the top seven that is not unanimous. One model of the six uses <em>fewer</em> dashes than its human rather than more. So dashes are the most visible habit but not the most universal, and a claim about dashes has to be a claim about particular models.</p>
     <p>The over-used vocabulary is the largest habit that is <em>not</em> part of the density cluster. That makes it the second genuinely separate finding here — everything above it in the table is either density or a consequence of it.</p>
-    <p><strong>What this ranking cannot tell you is which habit a reader would notice.</strong> These are measurements of deviation, not of perception. A habit could be the largest gap on the board and completely invisible to someone reading the page, or small and immediately obvious. Settling that needs people reading passages blind, which has not been done. Until it is, "largest measured gap" is the only claim supported here, and it is not the same claim as "matters most."</p>
+    
     <p class="tblnote"><sup>‡</sup> I also checked each measure within individual genres rather than only pooled, since genre moves style. Most hold in five or six of the six; dashes and sentence-length spread hold in four; semicolons holds in two. Semicolons are sparse, and in 47% of pairs neither the model nor the human uses one, which a win-rate test cannot score well. The direction, however, is unanimous, however. Every model uses fewer semicolons than its paired human, from 3.62 per 1,000 words down to 0.25, against the human’s 5.56.</p>
   </div>
 </section>
